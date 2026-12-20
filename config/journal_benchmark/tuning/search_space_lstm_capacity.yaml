@@ -1,0 +1,40 @@
+arm: lstm
+expected_device: cuda
+tree_param: null
+fixed:
+  batch_size: 128
+  max_epochs: 60
+  early_stopping_patience: 8
+  validation_fraction: 0.1
+  loss: l1
+  optimiser: adam
+sections:
+  prerun:
+    learning_rate: {type: float, low: 1.0e-4, high: 3.0e-2, log: true}
+    sequence_length: {type: categorical, choices: [24, 48, 72, 168, 336, 504, 672]}
+    weight_decay: {type: float_or_zero, zero_level: 0.0, low: 1.0e-6, high: 1.0e-3, log: true}
+    hidden_size: {type: categorical, choices: [16, 32, 64, 128, 256]}
+    num_layers: {type: categorical, choices: [1, 2]}
+    dropout: {type: float, low: 0.0, high: 0.3, log: false}
+  final:
+    learning_rate: {type: float, low: 1.0e-4, high: 3.0e-2, log: true}
+    sequence_length: {type: categorical, choices: [24, 48, 72, 168, 336, 504, 672]}
+    weight_decay: {type: float_or_zero, zero_level: 0.0, low: 1.0e-6, high: 1.0e-3, log: true}
+    hidden_size: {type: categorical, choices: [16, 32, 64, 128, 256]}
+    num_layers: {type: categorical, choices: [1, 2]}
+    dropout: {type: float, low: 0.0, high: 0.3, log: false}
+sources:
+  learning_rate: "as search_space_lstm.yaml"
+  sequence_length: "as search_space_lstm.yaml"
+  weight_decay: "as search_space_lstm.yaml"
+  hidden_size: "{16, 32, 64, 128, 256}; Moosbrugger 2026 (section 3.2.2 and Table C.1: LSTM sizes about
+    0.1k-80k parameters on 24 h input, 'higher-capacity models ... do not necessarily result in higher accuracy')
+    anchors the lower part. Trainable parameters of EncoderDecoderLSTM here (the default has 39,233): 1 layer 16: 3.7k,
+    32: 11k, 64: 39k, 128: 144k, 256: 550k; 2 layers 8k, 28k, 106k, 408k, 1.6M. 128 and 256 (and two layers above 32)
+    lie above the source's range and are a convention"
+  num_layers_dropout: "layers {1, 2}, dropout [0, 0.3] (a convention, the ranges of the unsearched section optional of
+    search_space_lstm.yaml); dropout is drawn in every trial and acts between layers only (lstm_model.py
+    EncoderDecoderLSTM: recurrent_dropout = dropout if number_of_layers > 1 else 0.0), so at 1 layer it is a no-op;
+    tables report the effective value (0 at one layer)"
+  not_tuned: "batch_size 128, max_epochs 60, patience 8, validation_fraction, loss, optimiser as in
+    search_space_lstm.yaml"

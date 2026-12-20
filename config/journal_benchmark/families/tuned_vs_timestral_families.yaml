@@ -1,0 +1,50 @@
+version: 1
+sources:
+  main: outputs/predictions/<grid_hash>
+community_sets:
+  all_scored:
+    consumption: [1, 2, 3]
+    generation: [1, 2, 3]
+community_runs:
+  tuned_vs_timestral: [all_scored]
+defaults:
+  source: main
+  window: 26w
+  normalisation: raw
+  levels: ["24-72h", "1", "2", "3"]
+  metrics: [mae]
+  common_start: "2025-06-04"
+  interval_methods: [two_way, block_percentile, t, bca, two_way_mbb4, two_way_mbb8]
+  n_resamples: 2000
+  seed: 20260919
+families:
+  tuned_vs_timestral:
+    description: Tuned XGBoost, CatBoost, LSTM and PatchTST-style (transferred configuration) against zero-shot Timestral 209M and Chronos-2, both tiers; post hoc, descriptive.
+    targets: [consumption, generation]
+    require_same_device: false
+    selectors:
+      xgboost_hp_transfer@aifs: {arm: xgboost_hp_transfer, tier: aifs, seeds: [1]}
+      xgboost_hp_transfer@analysis: {arm: xgboost_hp_transfer, tier: analysis, seeds: [1]}
+      catboost_hp_transfer@aifs: {arm: catboost_hp_transfer, tier: aifs, seeds: [1, 2, 3]}
+      catboost_hp_transfer@analysis: {arm: catboost_hp_transfer, tier: analysis, seeds: [1, 2, 3]}
+      lstm_hp_transfer@aifs: {arm: lstm_hp_transfer, tier: aifs, seeds: [1]}
+      lstm_hp_transfer@analysis: {arm: lstm_hp_transfer, tier: analysis, seeds: [1]}
+      patchtst_hp_transfer@aifs: {arm: patchtst_hp_transfer, tier: aifs, seeds: [1]}
+      patchtst_hp_transfer@analysis: {arm: patchtst_hp_transfer, tier: analysis, seeds: [1]}
+      timestral_209m@aifs: {arm: timestral_209m, tier: aifs, seed_invariant: true}
+      timestral_209m@analysis: {arm: timestral_209m, tier: analysis, seed_invariant: true}
+      chronos2@aifs: {arm: chronos2, tier: aifs, seed_invariant: true}
+      chronos2@analysis: {arm: chronos2, tier: analysis, seed_invariant: true}
+    contrasts:
+      - {name: xgboost_tuned_vs_timestral_aifs, a: xgboost_hp_transfer@aifs, b: timestral_209m@aifs, role: descriptive}
+      - {name: xgboost_tuned_vs_timestral_analysis, a: xgboost_hp_transfer@analysis, b: timestral_209m@analysis, role: descriptive}
+      - {name: catboost_tuned_vs_timestral_aifs, a: catboost_hp_transfer@aifs, b: timestral_209m@aifs, role: descriptive}
+      - {name: catboost_tuned_vs_timestral_analysis, a: catboost_hp_transfer@analysis, b: timestral_209m@analysis, role: descriptive}
+      - {name: lstm_tuned_vs_timestral_aifs, a: lstm_hp_transfer@aifs, b: timestral_209m@aifs, role: descriptive}
+      - {name: lstm_tuned_vs_timestral_analysis, a: lstm_hp_transfer@analysis, b: timestral_209m@analysis, role: descriptive}
+      - {name: patchtst_tuned_vs_timestral_aifs, a: patchtst_hp_transfer@aifs, b: timestral_209m@aifs, role: descriptive}
+      - {name: patchtst_tuned_vs_timestral_analysis, a: patchtst_hp_transfer@analysis, b: timestral_209m@analysis, role: descriptive}
+      - {name: xgboost_tuned_vs_chronos2_aifs, a: xgboost_hp_transfer@aifs, b: chronos2@aifs, role: descriptive}
+      - {name: catboost_tuned_vs_chronos2_aifs, a: catboost_hp_transfer@aifs, b: chronos2@aifs, role: descriptive}
+      - {name: lstm_tuned_vs_chronos2_aifs, a: lstm_hp_transfer@aifs, b: chronos2@aifs, role: descriptive}
+      - {name: patchtst_tuned_vs_chronos2_aifs, a: patchtst_hp_transfer@aifs, b: chronos2@aifs, role: descriptive}

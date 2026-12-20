@@ -1,0 +1,57 @@
+# Data root: pass --data_root to run_benchmark_grid.py, set BENCHMARK_DATA_ROOT, or add a `data_root:` key here.
+# Relative tier roots are resolved against it (layout: docs/data_schema.md). Community ids are the 1-based row
+# positions in sites.csv (docs/id_mapping.md).
+evaluation_window:
+  start: "2025-02-28"
+  end: "2026-08-28"
+timezone: Europe/Vienna
+horizon_hours: 72
+origin_step_hours: 24
+feature_lookback_hours: 48
+communities: admitted
+admitted_communities_csv: outputs/admitted_communities.csv
+targets: [consumption, generation]
+tiers: [analysis, aifs]
+weather_columns: [temp, grad]
+forecast_splice_from_lead_hour: 24
+forecast_issue_local_hour: 3
+forecast_tier_root: aifs_tier
+forecast_tier_file_pattern: "{tier}_tier_{lat:.4f}_{lon:.4f}.parquet"
+# `control_arm`: the arm that also runs the training-window and normalisation variants of `control_family`. It is
+# not the scoring control, which is `--control_arm` of the scoring entry points (seasonal_naive_168 in the paper).
+control_arm: xgboost
+training_windows:
+  roster:
+    - 26w
+normalisations:
+  roster: [raw]
+seeds: [1]
+seed_parameter: random_state
+outage:
+  median_window_hours: 168
+  min_periods: 24
+  reporting_share: 0.5
+arm_config_pattern: config/journal_benchmark/arms/*/{config_stem}_{target}.yaml
+arms:
+  catboost_every7:          {config_stem: catboost, stochastic: true, refit: every_k, refit_every_origins: 7,
+                             covariates: true, tiers: [aifs]}
+  catboost_every30:         {config_stem: catboost, stochastic: true, refit: every_k, refit_every_origins: 30,
+                             covariates: true, tiers: [aifs]}
+  lstm_every7:              {config_stem: lstm, stochastic: true, refit: every_k, refit_every_origins: 7,
+                             covariates: true, tiers: [aifs]}
+  lstm_every30:             {config_stem: lstm, stochastic: true, refit: every_k, refit_every_origins: 30,
+                             covariates: true, tiers: [aifs]}
+  chronos2_gradonly:        {config_stem: chronos2_gradonly, stochastic: false, refit: none, covariates: true,
+                             targets: [generation]}
+  tirex2_gradonly:          {config_stem: tirex2_gradonly, stochastic: false, refit: none, covariates: true,
+                             targets: [generation]}
+  timestral_209m_gradonly:  {config_stem: timestral_209m_gradonly, stochastic: false, refit: none, covariates: true,
+                             targets: [generation]}
+  catboost_withtemp:        {config_stem: catboost_withtemp, stochastic: true, refit: per_origin, covariates: true,
+                             targets: [generation]}
+  lstm_withtemp:            {config_stem: lstm_withtemp, stochastic: true, refit: per_origin, covariates: true,
+                             targets: [generation]}
+
+mlflow:
+  experiment_name: journal_benchmark_grid
+predictions_root: outputs/predictions

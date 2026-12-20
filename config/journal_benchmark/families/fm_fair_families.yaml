@@ -1,0 +1,188 @@
+version: 1
+sources:
+  main: outputs/predictions/<grid_hash>
+defaults:
+  source: main
+  window: 26w
+  normalisation: raw
+  levels: ["24-72h", "1", "2", "3"]
+  metrics: [mae, rmse]
+  common_start: "2025-06-04"
+  interval_methods: [two_way, block_percentile, t, bca, two_way_mbb4, two_way_mbb8]
+  n_resamples: 2000
+  seed: 20260919
+families:
+  fm_fair_consumption:
+    description: Descriptive; foundation models with and without weather against the weekly naive and each other, consumption.
+    targets: [consumption]
+    selectors:
+      snaive: {arm: seasonal_naive_168, tier: analysis}
+      chronos2@aifs: {arm: chronos2, tier: aifs}
+      chronos2@analysis: {arm: chronos2, tier: analysis}
+      chronos2_nocov: {arm: chronos2_nocov, tier: analysis}
+      tirex2@aifs: {arm: tirex2, tier: aifs}
+      tirex2@analysis: {arm: tirex2, tier: analysis}
+      tirex2_nocov: {arm: tirex2_nocov, tier: analysis}
+      timestral_5m@aifs: {arm: timestral_5m, tier: aifs}
+      timestral_5m@analysis: {arm: timestral_5m, tier: analysis}
+      timestral_5m_nocov: {arm: timestral_5m_nocov, tier: analysis}
+      timestral_28m@aifs: {arm: timestral_28m, tier: aifs}
+      timestral_28m@analysis: {arm: timestral_28m, tier: analysis}
+      timestral_28m_nocov: {arm: timestral_28m_nocov, tier: analysis}
+      timestral_123m@aifs: {arm: timestral_123m, tier: aifs}
+      timestral_123m@analysis: {arm: timestral_123m, tier: analysis}
+      timestral_123m_nocov: {arm: timestral_123m_nocov, tier: analysis}
+      timestral_209m@aifs: {arm: timestral_209m, tier: aifs}
+      timestral_209m@analysis: {arm: timestral_209m, tier: analysis}
+      timestral_209m_nocov: {arm: timestral_209m_nocov, tier: analysis}
+    contrasts:
+      - {name: chronos2_vs_snaive_aifs, a: chronos2@aifs, b: snaive}
+      - {name: chronos2_vs_snaive_analysis, a: chronos2@analysis, b: snaive, role: descriptive}
+      - {name: chronos2_nocov_vs_snaive, a: chronos2_nocov, b: snaive}
+      - {name: tirex2_vs_snaive_aifs, a: tirex2@aifs, b: snaive}
+      - {name: tirex2_vs_snaive_analysis, a: tirex2@analysis, b: snaive, role: descriptive}
+      - {name: tirex2_nocov_vs_snaive, a: tirex2_nocov, b: snaive}
+      - {name: timestral_5m_vs_snaive_aifs, a: timestral_5m@aifs, b: snaive}
+      - {name: timestral_5m_vs_snaive_analysis, a: timestral_5m@analysis, b: snaive, role: descriptive}
+      - {name: timestral_5m_nocov_vs_snaive, a: timestral_5m_nocov, b: snaive}
+      - {name: timestral_28m_vs_snaive_aifs, a: timestral_28m@aifs, b: snaive}
+      - {name: timestral_28m_vs_snaive_analysis, a: timestral_28m@analysis, b: snaive, role: descriptive}
+      - {name: timestral_28m_nocov_vs_snaive, a: timestral_28m_nocov, b: snaive}
+      - {name: timestral_123m_vs_snaive_aifs, a: timestral_123m@aifs, b: snaive}
+      - {name: timestral_123m_vs_snaive_analysis, a: timestral_123m@analysis, b: snaive, role: descriptive}
+      - {name: timestral_123m_nocov_vs_snaive, a: timestral_123m_nocov, b: snaive}
+      - {name: timestral_209m_vs_snaive_aifs, a: timestral_209m@aifs, b: snaive}
+      - {name: timestral_209m_vs_snaive_analysis, a: timestral_209m@analysis, b: snaive, role: descriptive}
+      - {name: timestral_209m_nocov_vs_snaive, a: timestral_209m_nocov, b: snaive}
+      # Timestral size steps
+      - {name: timestral_28m_vs_timestral_5m_aifs, a: timestral_28m@aifs, b: timestral_5m@aifs, role: descriptive}
+      - {name: timestral_28m_nocov_vs_timestral_5m_nocov, a: timestral_28m_nocov, b: timestral_5m_nocov, role: descriptive}
+      - {name: timestral_123m_vs_timestral_28m_aifs, a: timestral_123m@aifs, b: timestral_28m@aifs, role: descriptive}
+      - {name: timestral_123m_nocov_vs_timestral_28m_nocov, a: timestral_123m_nocov, b: timestral_28m_nocov, role: descriptive}
+      - {name: timestral_209m_vs_timestral_123m_aifs, a: timestral_209m@aifs, b: timestral_123m@aifs, role: descriptive}
+      - {name: timestral_209m_nocov_vs_timestral_123m_nocov, a: timestral_209m_nocov, b: timestral_123m_nocov, role: descriptive}
+      # every Timestral size against chronos2 and tirex2 (with weather at aifs, and without weather)
+      - {name: timestral_5m_vs_chronos2_aifs, a: timestral_5m@aifs, b: chronos2@aifs, role: descriptive}
+      - {name: timestral_5m_nocov_vs_chronos2_nocov, a: timestral_5m_nocov, b: chronos2_nocov, role: descriptive}
+      - {name: timestral_5m_vs_tirex2_aifs, a: timestral_5m@aifs, b: tirex2@aifs, role: descriptive}
+      - {name: timestral_5m_nocov_vs_tirex2_nocov, a: timestral_5m_nocov, b: tirex2_nocov, role: descriptive}
+      - {name: timestral_28m_vs_chronos2_aifs, a: timestral_28m@aifs, b: chronos2@aifs, role: descriptive}
+      - {name: timestral_28m_nocov_vs_chronos2_nocov, a: timestral_28m_nocov, b: chronos2_nocov, role: descriptive}
+      - {name: timestral_28m_vs_tirex2_aifs, a: timestral_28m@aifs, b: tirex2@aifs, role: descriptive}
+      - {name: timestral_28m_nocov_vs_tirex2_nocov, a: timestral_28m_nocov, b: tirex2_nocov, role: descriptive}
+      - {name: timestral_123m_vs_chronos2_aifs, a: timestral_123m@aifs, b: chronos2@aifs, role: descriptive}
+      - {name: timestral_123m_nocov_vs_chronos2_nocov, a: timestral_123m_nocov, b: chronos2_nocov, role: descriptive}
+      - {name: timestral_123m_vs_tirex2_aifs, a: timestral_123m@aifs, b: tirex2@aifs, role: descriptive}
+      - {name: timestral_123m_nocov_vs_tirex2_nocov, a: timestral_123m_nocov, b: tirex2_nocov, role: descriptive}
+      - {name: timestral_209m_vs_chronos2_aifs, a: timestral_209m@aifs, b: chronos2@aifs, role: descriptive}
+      - {name: timestral_209m_nocov_vs_chronos2_nocov, a: timestral_209m_nocov, b: chronos2_nocov, role: descriptive}
+      - {name: timestral_209m_vs_tirex2_aifs, a: timestral_209m@aifs, b: tirex2@aifs, role: descriptive}
+      - {name: timestral_209m_nocov_vs_tirex2_nocov, a: timestral_209m_nocov, b: tirex2_nocov, role: descriptive}
+      - {name: tirex2_vs_chronos2_aifs, a: tirex2@aifs, b: chronos2@aifs, role: descriptive}
+      - {name: tirex2_nocov_vs_chronos2_nocov, a: tirex2_nocov, b: chronos2_nocov, role: descriptive}
+      # what the weather is worth per arm (with / without), and what forecast weather costs (aifs / analysis)
+      - {name: chronos2_weather_value_aifs, a: chronos2@aifs, b: chronos2_nocov, role: descriptive}
+      - {name: chronos2_weather_value_analysis, a: chronos2@analysis, b: chronos2_nocov, role: descriptive}
+      - {name: chronos2_weather_cost, a: chronos2@aifs, b: chronos2@analysis, role: descriptive}
+      - {name: tirex2_weather_value_aifs, a: tirex2@aifs, b: tirex2_nocov, role: descriptive}
+      - {name: tirex2_weather_value_analysis, a: tirex2@analysis, b: tirex2_nocov, role: descriptive}
+      - {name: tirex2_weather_cost, a: tirex2@aifs, b: tirex2@analysis, role: descriptive}
+      - {name: timestral_5m_weather_value_aifs, a: timestral_5m@aifs, b: timestral_5m_nocov, role: descriptive}
+      - {name: timestral_5m_weather_value_analysis, a: timestral_5m@analysis, b: timestral_5m_nocov, role: descriptive}
+      - {name: timestral_5m_weather_cost, a: timestral_5m@aifs, b: timestral_5m@analysis, role: descriptive}
+      - {name: timestral_28m_weather_value_aifs, a: timestral_28m@aifs, b: timestral_28m_nocov, role: descriptive}
+      - {name: timestral_28m_weather_value_analysis, a: timestral_28m@analysis, b: timestral_28m_nocov, role: descriptive}
+      - {name: timestral_28m_weather_cost, a: timestral_28m@aifs, b: timestral_28m@analysis, role: descriptive}
+      - {name: timestral_123m_weather_value_aifs, a: timestral_123m@aifs, b: timestral_123m_nocov, role: descriptive}
+      - {name: timestral_123m_weather_value_analysis, a: timestral_123m@analysis, b: timestral_123m_nocov, role: descriptive}
+      - {name: timestral_123m_weather_cost, a: timestral_123m@aifs, b: timestral_123m@analysis, role: descriptive}
+      - {name: timestral_209m_weather_value_aifs, a: timestral_209m@aifs, b: timestral_209m_nocov, role: descriptive}
+      - {name: timestral_209m_weather_value_analysis, a: timestral_209m@analysis, b: timestral_209m_nocov, role: descriptive}
+      - {name: timestral_209m_weather_cost, a: timestral_209m@aifs, b: timestral_209m@analysis, role: descriptive}
+  fm_fair_generation:
+    description: Descriptive; foundation models with and without weather against the weekly naive and each other, generation.
+    targets: [generation]
+    selectors:
+      snaive: {arm: seasonal_naive_168, tier: analysis}
+      chronos2@aifs: {arm: chronos2, tier: aifs}
+      chronos2@analysis: {arm: chronos2, tier: analysis}
+      chronos2_nocov: {arm: chronos2_nocov, tier: analysis}
+      tirex2@aifs: {arm: tirex2, tier: aifs}
+      tirex2@analysis: {arm: tirex2, tier: analysis}
+      tirex2_nocov: {arm: tirex2_nocov, tier: analysis}
+      timestral_5m@aifs: {arm: timestral_5m, tier: aifs}
+      timestral_5m@analysis: {arm: timestral_5m, tier: analysis}
+      timestral_5m_nocov: {arm: timestral_5m_nocov, tier: analysis}
+      timestral_28m@aifs: {arm: timestral_28m, tier: aifs}
+      timestral_28m@analysis: {arm: timestral_28m, tier: analysis}
+      timestral_28m_nocov: {arm: timestral_28m_nocov, tier: analysis}
+      timestral_123m@aifs: {arm: timestral_123m, tier: aifs}
+      timestral_123m@analysis: {arm: timestral_123m, tier: analysis}
+      timestral_123m_nocov: {arm: timestral_123m_nocov, tier: analysis}
+      timestral_209m@aifs: {arm: timestral_209m, tier: aifs}
+      timestral_209m@analysis: {arm: timestral_209m, tier: analysis}
+      timestral_209m_nocov: {arm: timestral_209m_nocov, tier: analysis}
+    contrasts:
+      - {name: chronos2_vs_snaive_aifs, a: chronos2@aifs, b: snaive}
+      - {name: chronos2_vs_snaive_analysis, a: chronos2@analysis, b: snaive, role: descriptive}
+      - {name: chronos2_nocov_vs_snaive, a: chronos2_nocov, b: snaive}
+      - {name: tirex2_vs_snaive_aifs, a: tirex2@aifs, b: snaive}
+      - {name: tirex2_vs_snaive_analysis, a: tirex2@analysis, b: snaive, role: descriptive}
+      - {name: tirex2_nocov_vs_snaive, a: tirex2_nocov, b: snaive}
+      - {name: timestral_5m_vs_snaive_aifs, a: timestral_5m@aifs, b: snaive}
+      - {name: timestral_5m_vs_snaive_analysis, a: timestral_5m@analysis, b: snaive, role: descriptive}
+      - {name: timestral_5m_nocov_vs_snaive, a: timestral_5m_nocov, b: snaive}
+      - {name: timestral_28m_vs_snaive_aifs, a: timestral_28m@aifs, b: snaive}
+      - {name: timestral_28m_vs_snaive_analysis, a: timestral_28m@analysis, b: snaive, role: descriptive}
+      - {name: timestral_28m_nocov_vs_snaive, a: timestral_28m_nocov, b: snaive}
+      - {name: timestral_123m_vs_snaive_aifs, a: timestral_123m@aifs, b: snaive}
+      - {name: timestral_123m_vs_snaive_analysis, a: timestral_123m@analysis, b: snaive, role: descriptive}
+      - {name: timestral_123m_nocov_vs_snaive, a: timestral_123m_nocov, b: snaive}
+      - {name: timestral_209m_vs_snaive_aifs, a: timestral_209m@aifs, b: snaive}
+      - {name: timestral_209m_vs_snaive_analysis, a: timestral_209m@analysis, b: snaive, role: descriptive}
+      - {name: timestral_209m_nocov_vs_snaive, a: timestral_209m_nocov, b: snaive}
+      # Timestral size steps
+      - {name: timestral_28m_vs_timestral_5m_aifs, a: timestral_28m@aifs, b: timestral_5m@aifs, role: descriptive}
+      - {name: timestral_28m_nocov_vs_timestral_5m_nocov, a: timestral_28m_nocov, b: timestral_5m_nocov, role: descriptive}
+      - {name: timestral_123m_vs_timestral_28m_aifs, a: timestral_123m@aifs, b: timestral_28m@aifs, role: descriptive}
+      - {name: timestral_123m_nocov_vs_timestral_28m_nocov, a: timestral_123m_nocov, b: timestral_28m_nocov, role: descriptive}
+      - {name: timestral_209m_vs_timestral_123m_aifs, a: timestral_209m@aifs, b: timestral_123m@aifs, role: descriptive}
+      - {name: timestral_209m_nocov_vs_timestral_123m_nocov, a: timestral_209m_nocov, b: timestral_123m_nocov, role: descriptive}
+      # every Timestral size against chronos2 and tirex2 (with weather at aifs, and without weather)
+      - {name: timestral_5m_vs_chronos2_aifs, a: timestral_5m@aifs, b: chronos2@aifs, role: descriptive}
+      - {name: timestral_5m_nocov_vs_chronos2_nocov, a: timestral_5m_nocov, b: chronos2_nocov, role: descriptive}
+      - {name: timestral_5m_vs_tirex2_aifs, a: timestral_5m@aifs, b: tirex2@aifs, role: descriptive}
+      - {name: timestral_5m_nocov_vs_tirex2_nocov, a: timestral_5m_nocov, b: tirex2_nocov, role: descriptive}
+      - {name: timestral_28m_vs_chronos2_aifs, a: timestral_28m@aifs, b: chronos2@aifs, role: descriptive}
+      - {name: timestral_28m_nocov_vs_chronos2_nocov, a: timestral_28m_nocov, b: chronos2_nocov, role: descriptive}
+      - {name: timestral_28m_vs_tirex2_aifs, a: timestral_28m@aifs, b: tirex2@aifs, role: descriptive}
+      - {name: timestral_28m_nocov_vs_tirex2_nocov, a: timestral_28m_nocov, b: tirex2_nocov, role: descriptive}
+      - {name: timestral_123m_vs_chronos2_aifs, a: timestral_123m@aifs, b: chronos2@aifs, role: descriptive}
+      - {name: timestral_123m_nocov_vs_chronos2_nocov, a: timestral_123m_nocov, b: chronos2_nocov, role: descriptive}
+      - {name: timestral_123m_vs_tirex2_aifs, a: timestral_123m@aifs, b: tirex2@aifs, role: descriptive}
+      - {name: timestral_123m_nocov_vs_tirex2_nocov, a: timestral_123m_nocov, b: tirex2_nocov, role: descriptive}
+      - {name: timestral_209m_vs_chronos2_aifs, a: timestral_209m@aifs, b: chronos2@aifs, role: descriptive}
+      - {name: timestral_209m_nocov_vs_chronos2_nocov, a: timestral_209m_nocov, b: chronos2_nocov, role: descriptive}
+      - {name: timestral_209m_vs_tirex2_aifs, a: timestral_209m@aifs, b: tirex2@aifs, role: descriptive}
+      - {name: timestral_209m_nocov_vs_tirex2_nocov, a: timestral_209m_nocov, b: tirex2_nocov, role: descriptive}
+      - {name: tirex2_vs_chronos2_aifs, a: tirex2@aifs, b: chronos2@aifs, role: descriptive}
+      - {name: tirex2_nocov_vs_chronos2_nocov, a: tirex2_nocov, b: chronos2_nocov, role: descriptive}
+      # what the weather is worth per arm (with / without), and what forecast weather costs (aifs / analysis)
+      - {name: chronos2_weather_value_aifs, a: chronos2@aifs, b: chronos2_nocov, role: descriptive}
+      - {name: chronos2_weather_value_analysis, a: chronos2@analysis, b: chronos2_nocov, role: descriptive}
+      - {name: chronos2_weather_cost, a: chronos2@aifs, b: chronos2@analysis, role: descriptive}
+      - {name: tirex2_weather_value_aifs, a: tirex2@aifs, b: tirex2_nocov, role: descriptive}
+      - {name: tirex2_weather_value_analysis, a: tirex2@analysis, b: tirex2_nocov, role: descriptive}
+      - {name: tirex2_weather_cost, a: tirex2@aifs, b: tirex2@analysis, role: descriptive}
+      - {name: timestral_5m_weather_value_aifs, a: timestral_5m@aifs, b: timestral_5m_nocov, role: descriptive}
+      - {name: timestral_5m_weather_value_analysis, a: timestral_5m@analysis, b: timestral_5m_nocov, role: descriptive}
+      - {name: timestral_5m_weather_cost, a: timestral_5m@aifs, b: timestral_5m@analysis, role: descriptive}
+      - {name: timestral_28m_weather_value_aifs, a: timestral_28m@aifs, b: timestral_28m_nocov, role: descriptive}
+      - {name: timestral_28m_weather_value_analysis, a: timestral_28m@analysis, b: timestral_28m_nocov, role: descriptive}
+      - {name: timestral_28m_weather_cost, a: timestral_28m@aifs, b: timestral_28m@analysis, role: descriptive}
+      - {name: timestral_123m_weather_value_aifs, a: timestral_123m@aifs, b: timestral_123m_nocov, role: descriptive}
+      - {name: timestral_123m_weather_value_analysis, a: timestral_123m@analysis, b: timestral_123m_nocov, role: descriptive}
+      - {name: timestral_123m_weather_cost, a: timestral_123m@aifs, b: timestral_123m@analysis, role: descriptive}
+      - {name: timestral_209m_weather_value_aifs, a: timestral_209m@aifs, b: timestral_209m_nocov, role: descriptive}
+      - {name: timestral_209m_weather_value_analysis, a: timestral_209m@analysis, b: timestral_209m_nocov, role: descriptive}
+      - {name: timestral_209m_weather_cost, a: timestral_209m@aifs, b: timestral_209m@analysis, role: descriptive}

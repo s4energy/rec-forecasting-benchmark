@@ -1,0 +1,76 @@
+# Data root: pass --data_root to run_benchmark_grid.py, set BENCHMARK_DATA_ROOT, or add a `data_root:` key here.
+# Relative tier roots are resolved against it (layout: docs/data_schema.md). Community ids are the 1-based row
+# positions in sites.csv; the ids below are placeholders (1..3 = S01..S03, see config/example_community.yaml).
+# The arm reads the paper's transfer records in config/journal_benchmark/tuning_results/lstm_capacity/ (selected
+# values: docs/tuned_hyperparameters.md). To use the records of your own tuning run, point `record:` to
+# outputs/tuning/lstm_capacity/.
+evaluation_window:
+  start: "2025-02-28"
+  end: "2026-08-28"
+timezone: Europe/Vienna
+horizon_hours: 72
+origin_step_hours: 24
+
+# grid wide feature lookback: the longest engineered feature of any arm config (48 h, the 48 h
+# target lag of XGBoost). Origin admission and the null weather rule use this number in every
+# arm, so the scored origins do not depend on which features an arm happens to carry. The driver
+# recomputes it from the arm configs and refuses to start when this value is too small.
+feature_lookback_hours: 48
+
+# "admitted" reads admitted_communities.csv and keeps a (community, target) only when its
+# admitted_<target> column is true; a list of community ids applies to every target
+communities: admitted
+admitted_communities_csv: outputs/admitted_communities.csv
+targets: [consumption, generation]
+
+tiers: [analysis, aifs]
+weather_columns: [temp, grad]
+forecast_splice_from_lead_hour: 24
+forecast_issue_local_hour: 3
+forecast_tier_root: aifs_tier
+forecast_tier_file_pattern: "{tier}_tier_{lat:.4f}_{lon:.4f}.parquet"
+
+# `control_arm`: the arm that also runs the training-window and normalisation variants of `control_family`. It is
+# not the scoring control, which is `--control_arm` of the scoring entry points (seasonal_naive_168 in the paper).
+control_arm: xgboost
+training_windows:
+  roster:
+    - 26w
+  control_family:
+    - 26w
+    - all
+
+normalisations:
+  roster: [raw]
+  control_family: [raw, per_meter]
+normalisation_windows:
+  per_meter: [26w]
+
+seeds: [1, 2, 3]
+seed_parameter: random_state
+
+outage:
+  median_window_hours: 168
+  min_periods: 24
+  reporting_share: 0.5
+
+arm_config_pattern: config/journal_benchmark/arms/*/{config_stem}_{target}.yaml
+arms:
+  lstm_cap_transfer:
+    config_stem: lstm
+    stochastic: true
+    refit: per_origin
+    covariates: true
+    tiers: [analysis, aifs]
+    min_origin_date: "2025-06-03"
+    communities:
+      consumption: [1, 2, 3]
+      generation: [1, 2, 3]
+    tuned_parameters:
+      record: "config/journal_benchmark/tuning_results/lstm_capacity/transfer_record_lstm_{target}.json"
+      stage: hp
+      source: transfer
+
+mlflow:
+  experiment_name: journal_benchmark_grid
+predictions_root: outputs/predictions

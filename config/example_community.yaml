@@ -1,0 +1,18 @@
+# Template for one community. Copy it per community and replace the placeholders; the repository ships no
+# measured data and no real coordinates. The synthetic communities S01-S03 use placeholder coordinates.
+#
+# The benchmark itself reads the data layout of docs/data_schema.md, not this file: the values below say
+# which rows and files a community needs.
+
+community_code: S01                 # communities/community_<community_code>.parquet and its row in sites.csv
+community_id: 1                     # 1-based row position in sites.csv, carried by grids, cells and score tables
+site:                               # one row of sites.csv
+  latitude: 0.0                     # decimal degrees of the weather coordinate (placeholder)
+  longitude: 0.0
+data_files:
+  quarter_hourly: communities/community_S01.parquet   # time, consumption_kwh, generation_kwh, metering_points
+  analysis_weather: inca/inca_0.0000_0.0000.parquet   # hourly time, grad, temp at the coordinate above
+  forecast_weather: aifs_tier/aifs_tier_0.0000_0.0000.parquet   # time, issue_time, run_time, lead_hours, temp, grad
+roles:                              # where the community enters the tuning protocol (config/journal_benchmark/tuning/)
+  tuning: false                     # true: its trials choose the shared configuration
+  transfer: true                    # true: scored with the shared configuration

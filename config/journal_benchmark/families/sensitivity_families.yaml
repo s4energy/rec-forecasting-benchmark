@@ -1,0 +1,98 @@
+version: 1
+sources:
+  main: outputs/predictions/<grid_hash>
+  aifs18: outputs/predictions/<grid_hash_aifs18>
+community_sets:
+  all_scored:
+    consumption: [1, 2, 3]
+    generation: [1, 2, 3]
+defaults:
+  source: main
+  window: 26w
+  normalisation: raw
+  levels: ["24-72h", "1", "2", "3"]
+  metrics: [mae]
+  common_start: "2025-06-04"
+  interval_methods: [two_way]
+  n_resamples: 2000
+  seed: 20260919
+families:
+  sens_cycle18:
+    description: AIFS 18 UTC cycle (aifs18) against the 12 UTC roster tier (aifs), seed 1, descriptive.
+    targets: [consumption, generation]
+    require_same_device: true
+    selectors:
+      catboost@aifs18: {arm: catboost, tier: aifs18, seeds: [1], source: aifs18}
+      lstm@aifs18: {arm: lstm, tier: aifs18, seeds: [1], source: aifs18}
+      chronos2@aifs18: {arm: chronos2, tier: aifs18, seeds: [1], source: aifs18}
+      tirex2@aifs18: {arm: tirex2, tier: aifs18, seeds: [1], source: aifs18}
+      timestral_209m@aifs18: {arm: timestral_209m, tier: aifs18, seeds: [1], source: aifs18}
+      catboost@aifs: {arm: catboost, tier: aifs, seeds: [1]}
+      lstm@aifs: {arm: lstm, tier: aifs, seeds: [1]}
+      chronos2@aifs: {arm: chronos2, tier: aifs, seeds: [1]}
+      tirex2@aifs: {arm: tirex2, tier: aifs, seeds: [1]}
+      timestral_209m@aifs: {arm: timestral_209m, tier: aifs, seeds: [1]}
+    contrasts:
+      - {name: cycle18_catboost, a: catboost@aifs18, b: catboost@aifs, role: descriptive}
+      - {name: cycle18_lstm, a: lstm@aifs18, b: lstm@aifs, role: descriptive}
+      - {name: cycle18_chronos2, a: chronos2@aifs18, b: chronos2@aifs, role: descriptive}
+      - {name: cycle18_tirex2, a: tirex2@aifs18, b: tirex2@aifs, role: descriptive}
+      - {name: cycle18_timestral_209m, a: timestral_209m@aifs18, b: timestral_209m@aifs, role: descriptive}
+  sens_refit_cadence:
+    description: refit every 7 and every 30 origins against the per-origin roster fit, tier aifs, seed 1, descriptive.
+    targets: [consumption, generation]
+    require_same_device: true
+    selectors:
+      catboost_every7@aifs: {arm: catboost_every7, tier: aifs, seeds: [1]}
+      catboost_every30@aifs: {arm: catboost_every30, tier: aifs, seeds: [1]}
+      lstm_every7@aifs: {arm: lstm_every7, tier: aifs, seeds: [1]}
+      lstm_every30@aifs: {arm: lstm_every30, tier: aifs, seeds: [1]}
+      catboost@aifs: {arm: catboost, tier: aifs, seeds: [1]}
+      lstm@aifs: {arm: lstm, tier: aifs, seeds: [1]}
+    contrasts:
+      - {name: refit7_catboost, a: catboost_every7@aifs, b: catboost@aifs, role: descriptive}
+      - {name: refit30_catboost, a: catboost_every30@aifs, b: catboost@aifs, role: descriptive}
+      - {name: refit7_lstm, a: lstm_every7@aifs, b: lstm@aifs, role: descriptive}
+      - {name: refit30_lstm, a: lstm_every30@aifs, b: lstm@aifs, role: descriptive}
+  sens_radiation_only:
+    description: foundation models on generation with radiation only against the roster covariates, both tiers, descriptive.
+    targets: [generation]
+    require_same_device: true
+    selectors:
+      chronos2_gradonly@aifs: {arm: chronos2_gradonly, tier: aifs, seeds: [1]}
+      tirex2_gradonly@aifs: {arm: tirex2_gradonly, tier: aifs, seeds: [1]}
+      timestral_209m_gradonly@aifs: {arm: timestral_209m_gradonly, tier: aifs, seeds: [1]}
+      chronos2_gradonly@analysis: {arm: chronos2_gradonly, tier: analysis, seeds: [1]}
+      tirex2_gradonly@analysis: {arm: tirex2_gradonly, tier: analysis, seeds: [1]}
+      timestral_209m_gradonly@analysis: {arm: timestral_209m_gradonly, tier: analysis, seeds: [1]}
+      chronos2@aifs: {arm: chronos2, tier: aifs, seeds: [1]}
+      tirex2@aifs: {arm: tirex2, tier: aifs, seeds: [1]}
+      timestral_209m@aifs: {arm: timestral_209m, tier: aifs, seeds: [1]}
+      chronos2@analysis: {arm: chronos2, tier: analysis, seeds: [1]}
+      tirex2@analysis: {arm: tirex2, tier: analysis, seeds: [1]}
+      timestral_209m@analysis: {arm: timestral_209m, tier: analysis, seeds: [1]}
+    contrasts:
+      - {name: gradonly_chronos2_aifs, a: chronos2_gradonly@aifs, b: chronos2@aifs, role: descriptive}
+      - {name: gradonly_tirex2_aifs, a: tirex2_gradonly@aifs, b: tirex2@aifs, role: descriptive}
+      - {name: gradonly_timestral_209m_aifs, a: timestral_209m_gradonly@aifs, b: timestral_209m@aifs, role: descriptive}
+      - {name: gradonly_chronos2_analysis, a: chronos2_gradonly@analysis, b: chronos2@analysis, role: descriptive}
+      - {name: gradonly_tirex2_analysis, a: tirex2_gradonly@analysis, b: tirex2@analysis, role: descriptive}
+      - {name: gradonly_timestral_209m_analysis, a: timestral_209m_gradonly@analysis, b: timestral_209m@analysis, role: descriptive}
+  sens_with_temperature:
+    description: CatBoost and LSTM generation with temperature added against the roster covariates, both tiers, descriptive.
+    targets: [generation]
+    require_same_device: true
+    selectors:
+      catboost_withtemp@aifs: {arm: catboost_withtemp, tier: aifs, seeds: [1]}
+      lstm_withtemp@aifs: {arm: lstm_withtemp, tier: aifs, seeds: [1]}
+      catboost_withtemp@analysis: {arm: catboost_withtemp, tier: analysis, seeds: [1]}
+      lstm_withtemp@analysis: {arm: lstm_withtemp, tier: analysis, seeds: [1]}
+      catboost@aifs: {arm: catboost, tier: aifs, seeds: [1]}
+      lstm@aifs: {arm: lstm, tier: aifs, seeds: [1]}
+      catboost@analysis: {arm: catboost, tier: analysis, seeds: [1]}
+      lstm@analysis: {arm: lstm, tier: analysis, seeds: [1]}
+    contrasts:
+      - {name: withtemp_catboost_aifs, a: catboost_withtemp@aifs, b: catboost@aifs, role: descriptive}
+      - {name: withtemp_lstm_aifs, a: lstm_withtemp@aifs, b: lstm@aifs, role: descriptive}
+      - {name: withtemp_catboost_analysis, a: catboost_withtemp@analysis, b: catboost@analysis, role: descriptive}
+      - {name: withtemp_lstm_analysis, a: lstm_withtemp@analysis, b: lstm@analysis, role: descriptive}

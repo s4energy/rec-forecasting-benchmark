@@ -1,0 +1,52 @@
+version: 1
+sources:
+  main: outputs/predictions/<grid_hash>
+defaults:
+  source: main
+  window: 26w
+  normalisation: raw
+  levels: ["24-72h", "1", "2", "3"]
+  metrics: [mae, rmse]
+  common_start: "2025-06-04"
+  interval_methods: [two_way, block_percentile, t, bca, two_way_mbb4, two_way_mbb8]
+  n_resamples: 2000
+  seed: 20260919
+families:
+  fm_controls_consumption:
+    description: Descriptive; Timestral context-length and chronos2 precision controls, consumption.
+    targets: [consumption]
+    selectors:
+      snaive: {arm: seasonal_naive_168, tier: analysis, seed_invariant: true}
+      ts@aifs: {arm: timestral_209m, tier: aifs, seed_invariant: true}
+      ts@analysis: {arm: timestral_209m, tier: analysis, seed_invariant: true}
+      ts4096@aifs: {arm: timestral_209m_ctx4096, tier: aifs, seed_invariant: true}
+      ts8192@aifs: {arm: timestral_209m_ctx8192, tier: aifs, seed_invariant: true}
+      ts8192@analysis: {arm: timestral_209m_ctx8192, tier: analysis, seed_invariant: true}
+      zs@aifs: {arm: chronos2, tier: aifs, seed_invariant: true}
+      zs32@aifs: {arm: chronos2_fp32, tier: aifs, seed_invariant: true}
+    contrasts:
+      - {name: ts4096_vs_ts_aifs, a: ts4096@aifs, b: ts@aifs}
+      - {name: ts8192_vs_ts_aifs, a: ts8192@aifs, b: ts@aifs}
+      - {name: ts8192_vs_ts_analysis, a: ts8192@analysis, b: ts@analysis}
+      - {name: zs32_vs_zs_aifs, a: zs32@aifs, b: zs@aifs}
+      - {name: ts_vs_zs32_aifs, a: ts@aifs, b: zs32@aifs}
+      - {name: ts8192_vs_snaive_aifs, a: ts8192@aifs, b: snaive}
+  fm_controls_generation:
+    description: Descriptive; Timestral context-length and chronos2 precision controls, generation.
+    targets: [generation]
+    selectors:
+      snaive: {arm: seasonal_naive_168, tier: analysis, seed_invariant: true}
+      ts@aifs: {arm: timestral_209m, tier: aifs, seed_invariant: true}
+      ts@analysis: {arm: timestral_209m, tier: analysis, seed_invariant: true}
+      ts4096@aifs: {arm: timestral_209m_ctx4096, tier: aifs, seed_invariant: true}
+      ts8192@aifs: {arm: timestral_209m_ctx8192, tier: aifs, seed_invariant: true}
+      ts8192@analysis: {arm: timestral_209m_ctx8192, tier: analysis, seed_invariant: true}
+      zs@aifs: {arm: chronos2, tier: aifs, seed_invariant: true}
+      zs32@aifs: {arm: chronos2_fp32, tier: aifs, seed_invariant: true}
+    contrasts:
+      - {name: ts4096_vs_ts_aifs, a: ts4096@aifs, b: ts@aifs}
+      - {name: ts8192_vs_ts_aifs, a: ts8192@aifs, b: ts@aifs}
+      - {name: ts8192_vs_ts_analysis, a: ts8192@analysis, b: ts@analysis}
+      - {name: zs32_vs_zs_aifs, a: zs32@aifs, b: zs@aifs}
+      - {name: ts_vs_zs32_aifs, a: ts@aifs, b: zs32@aifs}
+      - {name: ts8192_vs_snaive_aifs, a: ts8192@aifs, b: snaive}

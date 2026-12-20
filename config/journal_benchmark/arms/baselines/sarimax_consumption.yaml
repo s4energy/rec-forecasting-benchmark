@@ -1,0 +1,25 @@
+custom_model_name: journal_sarimax_consumption
+
+# SARIMAX with the exogenous subset, direct 72 step forecast; hourly only, maxiter bounds the fit
+model_type: SARIMAX
+target_feature: total_consumption
+model_params:
+  order: [1, 0, 1]
+  seasonal_order: [1, 1, 1, 24]
+  maxiter: 50
+  method: lbfgs
+  enforce_stationarity: false
+  enforce_invertibility: false
+optimized_prediction_length: '72'
+x_features:
+- time
+- temp
+- grad
+- grad_lag_1h
+- grad_lag_24h
+- hour
+- hour_sin
+- hour_cos
+- weekday
+- weekday_sin
+- weekday_cos

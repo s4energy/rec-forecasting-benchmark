@@ -1,0 +1,22 @@
+custom_model_name: journal_catboost_consumption
+
+model_type: CatBoost
+target_feature: total_consumption
+model_params:
+  loss_function: MAE
+  thread_count: 1
+  verbose: 0
+  random_state: 42
+optimized_prediction_length: '72'
+x_features:
+- temp
+- total_consumption_lag_1h
+- weekday_cos
+- weekday_sin
+- weekday
+- hour
+- grad
+- grad_lag_1h
+- grad_lag_24h
+- hour_cos
+- hour_sin

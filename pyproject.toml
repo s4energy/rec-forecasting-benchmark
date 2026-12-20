@@ -1,0 +1,70 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rec-forecasting-benchmark"
+version = "0.1.0"
+description = """Short-term (72-hour) generation and demand forecasting benchmark for renewable energy communities \
+with time-series foundation models and forecast weather"""
+readme = "README.md"
+keywords = [
+    "short-term forecasting",
+    "energy communities",
+    "demand forecasting",
+    "photovoltaic generation forecasting",
+    "time-series foundation models",
+    "numerical weather prediction",
+    "benchmark",
+]
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [
+    { name = "Maximilian Lackner" },
+    { name = "Isabella Enne" },
+    { name = "Markus Eibner" },
+    { name = "Torsten Priebe" },
+]
+requires-python = "==3.12.*"
+dependencies = [
+    "catboost==1.2.8",
+    "cfgrib==0.9.15.1",
+    "chronos-forecasting==2.3.1",
+    "eccodes==2.48.0",
+    "lightgbm==4.6.0",
+    "matplotlib==3.10.1",
+    "numpy==2.2.4",
+    "optuna==4.2.1",
+    "pandas==2.2.3",
+    "pvlib==0.15.2",
+    "pyarrow==19.0.1",
+    "PyYAML==6.0.2",
+    "requests==2.32.3",
+    "scikit-learn==1.6.1",
+    "scipy==1.15.2",
+    "seaborn==0.13.2",
+    "statsmodels==0.14.4",
+    "threadpoolctl==3.6.0",
+    "tirex-2==0.2.1",
+    # the paper's runs used torch 2.7.0+cu128; tirex-2 0.2.1 declares torch>=2.8.0, so the install pins 2.8.0
+    # (docs/computational_environment.md, Compatibility note)
+    "torch==2.8.0",
+    "transformers==5.16.1",
+    "xarray==2026.7.0",
+    "xgboost==3.0.0",
+]
+
+[project.optional-dependencies]
+mlflow = ["mlflow==2.21.3"]
+test = ["pytest==8.4.0"]
+# The `timestral` extra goes into its own virtual environment with the same pins, not into the main environment
+# (docs/setup.md).
+timestral = ["timestral==1.0.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["rec_forecasting_benchmark*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

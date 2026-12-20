@@ -1,0 +1,72 @@
+version: 1
+sources:
+  main: outputs/predictions/<grid_hash>
+defaults:
+  source: main
+  window: 26w
+  normalisation: raw
+  levels: ["24-72h", "1"]
+  metrics: [mae]
+  common_start: "2025-06-04"
+  interval_methods: [two_way]
+  n_resamples: 2000
+  seed: 20260919
+families:
+  daylight_roster_generation:
+    description: Descriptive; generation roster against the seasonal naive on all hours and on daylight hours, both tiers.
+    targets: [generation]
+    selectors:
+      snaive: {arm: seasonal_naive_168, tier: analysis, seed_invariant: true}
+      clim: {arm: climatology_7d, tier: analysis, seed_invariant: true}
+      chronos2@aifs: {arm: chronos2, tier: aifs, seed_invariant: true}
+      chronos2@analysis: {arm: chronos2, tier: analysis, seed_invariant: true}
+      tirex2@aifs: {arm: tirex2, tier: aifs, seed_invariant: true}
+      tirex2@analysis: {arm: tirex2, tier: analysis, seed_invariant: true}
+      timestral_209m@aifs: {arm: timestral_209m, tier: aifs, seed_invariant: true}
+      timestral_209m@analysis: {arm: timestral_209m, tier: analysis, seed_invariant: true}
+      ridge@aifs: {arm: ridge, tier: aifs, seeds: [1]}
+      ridge@analysis: {arm: ridge, tier: analysis, seeds: [1]}
+      xgboost@aifs: {arm: xgboost, tier: aifs, seeds: [1]}
+      xgboost@analysis: {arm: xgboost, tier: analysis, seeds: [1]}
+      lightgbm@aifs: {arm: lightgbm, tier: aifs, seeds: [1]}
+      lightgbm@analysis: {arm: lightgbm, tier: analysis, seeds: [1]}
+      tft@aifs: {arm: tft, tier: aifs, seeds: [1]}
+      tft@analysis: {arm: tft, tier: analysis, seeds: [1]}
+      catboost@aifs: {arm: catboost, tier: aifs, seeds: [1, 2, 3]}
+      catboost@analysis: {arm: catboost, tier: analysis, seeds: [1, 2, 3]}
+      lstm@aifs: {arm: lstm, tier: aifs, seeds: [1, 2, 3]}
+      lstm@analysis: {arm: lstm, tier: analysis, seeds: [1, 2, 3]}
+      patchtst@aifs: {arm: patchtst, tier: aifs, seeds: [1, 2, 3]}
+      patchtst@analysis: {arm: patchtst, tier: analysis, seeds: [1, 2, 3]}
+    contrasts:
+      - {name: chronos2_vs_snaive_aifs, a: chronos2@aifs, b: snaive}
+      - {name: chronos2_vs_snaive_analysis, a: chronos2@analysis, b: snaive}
+      - {name: chronos2_weather_cost, a: chronos2@aifs, b: chronos2@analysis}
+      - {name: tirex2_vs_snaive_aifs, a: tirex2@aifs, b: snaive}
+      - {name: tirex2_vs_snaive_analysis, a: tirex2@analysis, b: snaive}
+      - {name: tirex2_weather_cost, a: tirex2@aifs, b: tirex2@analysis}
+      - {name: timestral_209m_vs_snaive_aifs, a: timestral_209m@aifs, b: snaive}
+      - {name: timestral_209m_vs_snaive_analysis, a: timestral_209m@analysis, b: snaive}
+      - {name: timestral_209m_weather_cost, a: timestral_209m@aifs, b: timestral_209m@analysis}
+      - {name: ridge_vs_snaive_aifs, a: ridge@aifs, b: snaive}
+      - {name: ridge_vs_snaive_analysis, a: ridge@analysis, b: snaive}
+      - {name: ridge_weather_cost, a: ridge@aifs, b: ridge@analysis}
+      - {name: xgboost_vs_snaive_aifs, a: xgboost@aifs, b: snaive}
+      - {name: xgboost_vs_snaive_analysis, a: xgboost@analysis, b: snaive}
+      - {name: xgboost_weather_cost, a: xgboost@aifs, b: xgboost@analysis}
+      - {name: lightgbm_vs_snaive_aifs, a: lightgbm@aifs, b: snaive}
+      - {name: lightgbm_vs_snaive_analysis, a: lightgbm@analysis, b: snaive}
+      - {name: lightgbm_weather_cost, a: lightgbm@aifs, b: lightgbm@analysis}
+      - {name: tft_vs_snaive_aifs, a: tft@aifs, b: snaive}
+      - {name: tft_vs_snaive_analysis, a: tft@analysis, b: snaive}
+      - {name: tft_weather_cost, a: tft@aifs, b: tft@analysis}
+      - {name: catboost_vs_snaive_aifs, a: catboost@aifs, b: snaive}
+      - {name: catboost_vs_snaive_analysis, a: catboost@analysis, b: snaive}
+      - {name: catboost_weather_cost, a: catboost@aifs, b: catboost@analysis}
+      - {name: lstm_vs_snaive_aifs, a: lstm@aifs, b: snaive}
+      - {name: lstm_vs_snaive_analysis, a: lstm@analysis, b: snaive}
+      - {name: lstm_weather_cost, a: lstm@aifs, b: lstm@analysis}
+      - {name: patchtst_vs_snaive_aifs, a: patchtst@aifs, b: snaive}
+      - {name: patchtst_vs_snaive_analysis, a: patchtst@analysis, b: snaive}
+      - {name: patchtst_weather_cost, a: patchtst@aifs, b: patchtst@analysis}
+      - {name: clim_vs_snaive, a: clim, b: snaive}

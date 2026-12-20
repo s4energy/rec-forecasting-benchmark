@@ -1,0 +1,121 @@
+version: 1
+sources:
+  main: outputs/predictions/<grid_hash>
+  raw_aifs: outputs/predictions/<grid_hash_raw_aifs>
+community_sets:
+  early7: [1]
+  late16: [2, 3]
+defaults:
+  source: main
+  window: 26w
+  normalisation: raw
+  levels: ["24-72h", "1", "2", "3"]
+  metrics: [mae]
+  common_start: "2025-06-04"
+  interval_methods: [two_way, block_percentile, t, bca, two_way_mbb4, two_way_mbb8]
+  n_resamples: 2000
+  seed: 20260919
+families:
+  default_roster_rmse:                  # roster contrasts against XGBoost (xgboost@aifs), not the scoring control
+    description: The default roster and weather-cost contrasts scored by RMSE and MAE.
+    targets: [consumption, generation]
+    metrics: [rmse, mae]
+    selector_grid: {arms: [seasonal_naive_168, ridge, xgboost, lightgbm, catboost, tirex2, lstm, patchtst, chronos2], tiers: [analysis, aifs]}
+    contrast_templates:
+      weather_cost: {arms: [ridge, xgboost, lightgbm, catboost, tirex2, lstm, patchtst, chronos2]}
+      roster: {control: xgboost@aifs, tier: aifs, arms: [seasonal_naive_168, ridge, lightgbm, catboost, tirex2, lstm, patchtst, chronos2]}
+  mse_check:
+    description: What the squared-error fit buys XGBoost (xgboost_mse against xgboost), against the zero-shot arms.
+    targets: [consumption, generation]
+    metrics: [rmse, mae]
+    selector_grid: {arms: [xgboost, xgboost_mse, chronos2, tirex2], tiers: [analysis, aifs]}
+    contrasts:
+      - {name: mse_fit_vs_mae_fit_aifs, a: xgboost_mse@aifs, b: xgboost@aifs}
+      - {name: mse_fit_vs_mae_fit_analysis, a: xgboost_mse@analysis, b: xgboost@analysis}
+    contrast_templates:
+      weather_cost: {arms: [xgboost, xgboost_mse]}
+      roster: {control: xgboost_mse@aifs, tier: aifs, arms: [chronos2, tirex2], name_prefix: vs_mse_control}
+      roster_b: {control: xgboost@aifs, tier: aifs, arms: [chronos2, tirex2], name_prefix: vs_mae_control}
+  level_control:
+    description: The level-aware XGBoost against XGBoost and against the zero-shot arms.
+    targets: [consumption, generation]
+    selector_grid: {arms: [xgboost, xgboost_level, chronos2, tirex2], tiers: [analysis, aifs]}
+    contrasts:
+      - {name: level_vs_control_aifs, a: xgboost_level@aifs, b: xgboost@aifs}
+      - {name: level_vs_control_analysis, a: xgboost_level@analysis, b: xgboost@analysis}
+    contrast_templates:
+      weather_cost: {arms: [xgboost, xgboost_level]}
+      roster: {control: xgboost_level@aifs, tier: aifs, arms: [chronos2, tirex2], name_prefix: vs_level}
+      roster_b: {control: xgboost@aifs, tier: aifs, arms: [chronos2, tirex2], name_prefix: vs_control}
+      roster_c: {control: xgboost_level@analysis, tier: analysis, arms: [chronos2, tirex2], name_prefix: vs_level_analysis}
+  window_all:                           # descriptive: all history vs 26 w
+    description: Descriptive; all history against the 26 week window.
+    targets: [consumption, generation]
+    metrics: [mae, rmse]
+    selectors:
+      w26@analysis: {arm: xgboost, tier: analysis, window: 26w}
+      w26@aifs: {arm: xgboost, tier: aifs, window: 26w}
+      wall@analysis: {arm: xgboost, tier: analysis, window: all}
+      wall@aifs: {arm: xgboost, tier: aifs, window: all}
+    contrasts:
+      - {name: all_vs_26w_aifs, a: wall@aifs, b: w26@aifs, by_quarter: true}
+      - {name: all_vs_26w_analysis, a: wall@analysis, b: w26@analysis, by_quarter: true}
+      - {name: weather_cost_26w, a: w26@aifs, b: w26@analysis}
+      - {name: weather_cost_all, a: wall@aifs, b: wall@analysis}
+  per_meter:                            # descriptive: per-meter normalisation vs raw
+    description: Descriptive; per-meter normalisation against raw.
+    targets: [consumption, generation]
+    metrics: [mae, rmse]
+    selectors:
+      raw@analysis: {arm: xgboost, tier: analysis}
+      raw@aifs: {arm: xgboost, tier: aifs}
+      pm@analysis: {arm: xgboost, tier: analysis, normalisation: per_meter}
+      pm@aifs: {arm: xgboost, tier: aifs, normalisation: per_meter}
+    contrasts:
+      - {name: per_meter_vs_raw_aifs, a: pm@aifs, b: raw@aifs, by_quarter: true}
+      - {name: per_meter_vs_raw_analysis, a: pm@analysis, b: raw@analysis, by_quarter: true}
+      - {name: weather_cost_raw, a: raw@aifs, b: raw@analysis}
+      - {name: weather_cost_per_meter, a: pm@aifs, b: pm@analysis}
+  raw_aifs:
+    description: Raw against post-processed AIFS across the two predictions directories.
+    targets: [consumption, generation]
+    metrics: [mae, rmse]
+    selector_grid: {arms: [xgboost, chronos2, tirex2], tiers: [analysis, aifs]}
+    selectors:
+      xgboost@aifs_raw: {arm: xgboost, tier: aifs, source: raw_aifs}
+      chronos2@aifs_raw: {arm: chronos2, tier: aifs, source: raw_aifs}
+      tirex2@aifs_raw: {arm: tirex2, tier: aifs, source: raw_aifs}
+    contrast_templates:
+      weather_cost: {arms: [xgboost, chronos2, tirex2], name_prefix: corrected, role: sensitivity, identity_rows: {arms: [xgboost], targets: [generation]}}
+      weather_cost_raw: {arms: [xgboost, chronos2, tirex2], upper: "{arm}@aifs_raw", lower: "{arm}@analysis", name_prefix: raw, role: sensitivity, identity_rows: {arms: [xgboost], targets: [generation]}}
+      correction: {arms: [xgboost, chronos2, tirex2], upper: "{arm}@aifs_raw", lower: "{arm}@aifs", name_prefix: raw_vs_corrected, role: sensitivity, identity_rows: {arms: [xgboost], targets: [generation]}}
+    identity_checks:
+      - {a: xgboost@aifs_raw, b: xgboost@aifs, targets: [generation], expect_identical: true}
+      - {a: xgboost@aifs_raw, b: xgboost@aifs, targets: [consumption], expect_identical: false}
+  mos_generation:
+    description: Perfect-Prog gap and what a model output statistics fit recovers (generation only).
+    targets: [generation]
+    common_start: "2025-09-03"
+    metrics: [mae, rmse]
+    selectors:
+      pp_analysis: {arm: xgboost, tier: analysis}
+      pp_aifs: {arm: xgboost, tier: aifs}
+      mos_d2: {arm: xgboost_mos_d2, tier: aifs}
+      mos_d3: {arm: xgboost_mos_d3, tier: aifs}
+    composites:
+      mos: {tier: aifs, lead_days: {1: mos_d2, 2: mos_d2, 3: mos_d3}}
+    contrasts:
+      - {name: pp_weather_cost, a: pp_aifs, b: pp_analysis}
+      - {name: mos_vs_pp_aifs, a: mos, b: pp_aifs}
+      - {name: mos_vs_pp_analysis, a: mos, b: pp_analysis}
+      - {name: mos_d2_vs_pp_aifs, a: mos_d2, b: pp_aifs}
+      - {name: mos_d3_vs_pp_aifs, a: mos_d3, b: pp_aifs}
+    recovered_share: {gap: pp_weather_cost, recovery: mos_vs_pp_aifs, level: "24-72h", metric: mae}
+    outcome:
+      level: "24-72h"
+      metric: mae
+      effect: mos_vs_pp_aifs
+      gap: pp_weather_cost
+      precondition: {gap_ci_low_two_way_above: 1.0, max_failed_cell_share: 0.05}
+      success: {effect_ci_high_two_way_below: 1.0}
+      harmful: {effect_ci_low_two_way_above: 1.0}

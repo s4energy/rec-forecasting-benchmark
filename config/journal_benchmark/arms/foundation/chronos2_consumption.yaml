@@ -1,0 +1,18 @@
+custom_model_name: journal_chronos2_consumption
+
+# Chronos-2 zero shot, weather (temp, grad) as known future covariates
+model_type: Chronos
+target_feature: total_consumption
+model_params:
+  model_name: amazon/chronos-2
+  context_length: 2048
+  use_covariates: true
+  torch_dtype: bfloat16
+  device: cuda
+  quantile_level: 0.5
+  random_state: 42
+optimized_prediction_length: '72'
+x_features:
+- time
+- temp
+- grad

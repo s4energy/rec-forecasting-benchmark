@@ -1,0 +1,163 @@
+version: 1
+tuning_end_local: "2025-06-03"
+timezone: Europe/Vienna
+horizon_hours: 72
+grid: config/journal_benchmark/grids/grid.yaml
+training_window: 26w
+model_seed: 1
+sampler_seed_base: 20261014
+selection_tier: analysis
+diagnostic_tiers: [aifs]
+aifs_first_origin: "2025-02-28"
+tuned_arms: [xgboost, catboost, lightgbm]
+tuned_net_arms: [lstm, patchtst]
+net_transfer: {stages: [hp], candidates: default_and_local_hp_winners, features: control, selection: same_as_tuned_arms,
+  fs_entry: none}
+excluded_tuned_arms:
+  tft: "cost: tuning would cost about six times the PatchTST study at the default model size; named as a limit"
+training_window_search:
+  start_value: 26w
+  upper_bound: 26w
+  levels:
+    trees: [2w, 4w, 8w, 13w, 26w]
+    nets: [6w, 8w, 13w, 26w]
+  why_not_above_26w: "short communities have exactly 26 w + 48 h of history before the cut, so a longer window would break the transfer step (a min(window, available) fallback would be a stand-in value)"
+  origin_set: "the 26 w admitted origin set; origins valid at 26 w are valid at every shorter level"
+  nets_context_coupling:
+    parameters: separate
+    invalid_pair: discard
+    never: shrink_the_encoder
+    min_training_windows: 600
+    log: effective_context_length per origin, share differing from the configured value reported (target 0 %)
+  hp_stage_searches_window: "tuned cells carry the tuned window, so the hyperparameter step is the hyperparameter-and-window step"
+tuning_communities:
+  consumption: [1]
+  generation: [1]
+transfer_communities: [2, 3]
+run_label: lstm_capacity
+check_blocks:
+  block_days: 28
+  gap_rule: hours_72
+  dst_guard_days: 3
+  partial_block: exclude_from_K_and_S
+  calendar:
+    - {id: 1, start: "2024-07-06"}
+    - {id: 2, start: "2024-09-05"}
+    - {id: 3, start: "2025-01-11"}
+    - {id: 4, start: "2025-02-28"}
+    - {id: 5, start: "2025-05-04"}
+  b_assignment: {2: [4, 5], 3: [3, 4, 5], 4: [2, 3, 4, 5], 5: [1, 2, 3, 4, 5]}
+  selected_b: 5
+b_rule:
+  candidates: [2, 3, 4, 5]
+  max_p_supported_given_useless: 0.10
+  max_p_null_given_local_gain: 0.20
+  local_gain: 0.04
+  n_communities: {consumption: 7, generation: 6}
+  rho: [0.3, 0.6]
+  tau: [0, calibrated]
+  per_community_blocks: from_calendar
+  otherwise: largest_candidate
+search:
+  n_search_origins: 30
+  origin_basis: admitted
+  thinning: {xgboost: all, catboost: null, lightgbm: null, lstm: all, patchtst: all}
+  trial_budget: {xgboost: 75, catboost: null, lightgbm: null, lstm: 75, patchtst: 50}
+  net_pilot_trials: 100
+  net_pilot_seeds: [1]
+  net_pilot_status: exploratory
+  tuned_net_transfer_seeds: {first: [1], spread: [2, 3], nets_family_reads: [1]}
+  trial_cap: 200
+  fs_stage: enumerate
+stage1_pool:
+  consumption:
+    - total_consumption_lag_24h
+    - total_consumption_lag_48h
+    - total_consumption_mean_24h
+    - total_consumption_mean_48h
+  generation: [total_production_mean_24h, total_production_mean_48h]
+search_spaces:
+  xgboost: config/journal_benchmark/tuning/search_space_xgboost.yaml
+  lightgbm: config/journal_benchmark/tuning/search_space_lightgbm.yaml
+  catboost: config/journal_benchmark/tuning/search_space_catboost.yaml
+net_search_spaces:
+  lstm: config/journal_benchmark/tuning/search_space_lstm_capacity.yaml
+  patchtst: config/journal_benchmark/tuning/search_space_patchtst.yaml
+range_finding:
+  communities: [1]
+  max_trials: 30
+  n_search_origins: 10
+  edge_share: 0.10
+  best_k: 5
+  edge_vote: majority
+  categorical_edge: {passes_if: chosen_level_at_boundary_of_the_list}
+  tree_fit: 5000
+  tree_stages: [1000, 2000, 5000]
+  tree_loss_threshold: 0.01
+pilot:
+  communities: [1]
+  replicates: 3
+  checkpoints: [25, 50, 75, 100, 150, 200]
+  holdout_blocks:
+    - {id: holdout_1, start: "2024-12-07", days: 21}
+    - {id: holdout_2, start: "2025-04-06", days: 21}
+  bootstrap_block_days: 7
+  n_boot: 2000
+  boot_seed: 20261014
+  thinning_margin: 0.025
+  max_paired_se: 0.0128
+  thinning_variants:
+    spread: {replicates: [1, 2, 3]}
+    all: {replicates: [1]}
+    last: {replicates: [1, 2, 3]}
+  t_aggregation: {over_seeds: mean_errors_then_se, over_units: max_over_community_target}
+  subsample_grid:
+    xgboost: {subsample: [0.6, 0.8, 1.0], colsample_bytree: [0.6, 0.8, 1.0]}
+    lightgbm: {bagging_fraction: [0.6, 0.8, 1.0], feature_fraction: [0.6, 0.8, 1.0]}
+    seeds: [1, 2, 3]
+    keep_below: 0.01
+    limitation_below: 0.05
+labels: {null_g_local_above: 0.98, n_beat_slack: 2, median_q_min: 0.5}
+label_simulation:
+  candidate_B: [2, 3, 4, 5]
+  effects: {}
+  rho: [0.3, 0.6]
+  tau: [0, calibrated]
+  n_draws: 20000
+  # seed of the label simulation; equal to sampler_seed_base (a convention)
+  seed: 20261014
+  calibration:
+    pairs: [[xgboost_level, xgboost], [lightgbm, xgboost], [xgboost_mse, xgboost]]
+    window: ["2025-02-28", "2025-05-31"]
+    tier: analysis
+strata:
+  size: {variable: meters_mean_last_prewindow_week, cuts: [66, 200], loco_cuts: [66]}
+  atypical_profile:
+    reference: all_23_admitted
+    quantiles: [0.10, 0.90]
+    statistic: night_generation_share_or_weekly_profile_share
+    components: [night_generation_share, weekly_profile_share]
+    combination: any_component_outside
+    data: before_tuning_end
+degenerate:
+  transfer_selected_default: report_sentence
+  donor_hp_winner_is_default: report_sentence
+  overtuning_when_default_selected: 0
+primary: {tier: aifs, level: "24-72h", metric: mae, contrast: hp_step}
+coverage_rule:
+  nominal: 0.95
+  min_coverage_plus_mcse: 0.925
+  mcse_z: 1.96
+  min_reps: 2000  # at least 2000 replications per community set; a coverage run with fewer cannot admit a band
+  fallback: [better_column, calibrated_level, descriptive]
+  admits_interval_claim_only_if_passed: true
+family_band:
+  kind: sup_t
+  fallback: bonferroni
+  fallback_trigger: coverage_rule_failed_for_the_supplied_coverage_run
+  readings_per_family: 6
+  stage_ladder_readings_per_family: 5
+  nets_readings_per_family: 4  # total step tuned/default, 2 nets x 2 targets
+  partial_family: used_readings
+  critical_quantile: higher
+default_identity: {range: ["2025-02-28", "2025-05-31"]}

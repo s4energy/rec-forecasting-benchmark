@@ -1,0 +1,16 @@
+custom_model_name: journal_tirex2_consumption
+
+model_type: TiRex
+target_feature: total_consumption
+model_params:
+  model_name: NX-AI/TiRex-2
+  context_length: 2048
+  use_covariates: true
+  device: cpu
+  quantile_index: 4
+  random_state: 42
+optimized_prediction_length: '72'
+x_features:
+- time
+- temp
+- grad

@@ -1,0 +1,11 @@
+custom_model_name: journal_seasonal_naive_generation
+
+# Same hour one week earlier, daily lag only when the history is shorter than a week;
+# no covariates, no fit, the skill score denominator of every other arm
+model_type: SeasonalNaive
+target_feature: total_production
+model_params:
+  seasonal_period: 168
+  fallback_period: 24
+optimized_prediction_length: '72'
+x_features: []

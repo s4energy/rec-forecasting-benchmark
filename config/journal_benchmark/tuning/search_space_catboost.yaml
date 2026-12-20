@@ -1,0 +1,25 @@
+arm: catboost
+expected_device: cpu
+tree_param: iterations
+fixed: {}
+sections:
+  prerun:
+    learning_rate: {type: float, low: 1.0e-3, high: 1.0, log: true}
+    depth: {type: int, low: 2, high: 14, log: false}
+    l2_leaf_reg: {type: float, low: 0.5, high: 30.0, log: true}
+    iterations: {type: int, low: 50, high: 5000, log: false}
+  final:
+    learning_rate: {type: float, low: 0.01, high: 0.3, log: true}
+    depth: {type: int, low: 3, high: 14, log: false}
+    l2_leaf_reg: {type: float, low: 1.0, high: 30.0, log: true}
+    iterations: {type: int, low: 50, high: 2000, log: false}
+sources:
+  learning_rate: "prerun (Gorishniy 2021 p.21); final (TabZilla code), floor 0.01; the library's automatic rate is the
+    default configuration, not a trial"
+  depth: "(Gorishniy 2021 p.21; TabZilla code)"
+  l2_leaf_reg: "prerun upper (TabZilla code), lower bound 0.5 (a convention); Prokhorenkova 2018 p.20, Gorishniy 2021
+    p.21, Shwartz-Ziv p.12 all 1-10; final [1, 30] same sources"
+  iterations: "integer, linear scale (Probst 2019 JMLR p.9 Table 1, p.10); lower bound 50; cap measured in the
+    range-finding study, 1 % threshold"
+  not_tuned: "bagging_temperature (no-op under the cpu default MVS; tuning it changes the default's bootstrap),
+    random_strength, one_hot_max_size, leaf_estimation_iterations"

@@ -1,0 +1,10 @@
+custom_model_name: journal_climatology_7d_generation
+
+model_type: Climatology
+target_feature: total_production
+model_params:
+  window_days: 7
+  device: cpu
+optimized_prediction_length: '72'
+x_features:
+- time

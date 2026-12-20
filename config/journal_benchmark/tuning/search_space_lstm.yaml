@@ -1,0 +1,41 @@
+arm: lstm
+expected_device: cuda
+tree_param: null
+fixed:
+  hidden_size: 64
+  batch_size: 128
+  max_epochs: 60
+  early_stopping_patience: 8
+  validation_fraction: 0.1
+  loss: l1
+  optimiser: adam
+sections:
+  prerun:
+    learning_rate: {type: float, low: 1.0e-4, high: 3.0e-2, log: true}
+    sequence_length: {type: categorical, choices: [24, 48, 72, 168, 336, 504, 672]}
+    weight_decay: {type: float_or_zero, zero_level: 0.0, low: 1.0e-6, high: 1.0e-3, log: true}
+  final:
+    learning_rate: {type: float, low: 1.0e-4, high: 3.0e-2, log: true}
+    sequence_length: {type: categorical, choices: [24, 48, 72, 168, 336, 504, 672]}
+    weight_decay: {type: float_or_zero, zero_level: 0.0, low: 1.0e-6, high: 1.0e-3, log: true}
+  optional:
+    num_layers: {type: categorical, choices: [1, 2]}
+    dropout: {type: float, low: 0.0, high: 0.3, log: false, only_if: {num_layers: 2}}
+sources:
+  learning_rate: "order of magnitude from Hewamalage 2021 (p.18 'extremely sensitive', p.48 Adam range 0.001-0.1) and
+    Gorishniy 2021 (Table 14 p.19, LogUniform[1e-5, 1e-2], tabular); the bounds [1e-4, 3e-2] are a convention (0.1
+    diverges easily with L1 + Adam), set by the range-finding edge check"
+  sequence_length: "heuristic 1.25 x max(horizon, period) = 210 h (Bandara 2020 p.14, Hewamalage 2021 p.24); context
+    length among the most important parameters (Madhusudhanan 2024 p.6, p.11); short input is enough (Zeng 2023 p.5,
+    Hewamalage 2021 p.24): the sources disagree, so the parameter is searched over {24, ..., 672}, a range set by the
+    range-finding edge check (a convention)"
+  weight_decay: "{0} plus log [1e-6, 1e-3]; L2 tuned and too large 'completely underfit' (Hewamalage 2021 p.28, p.48);
+    Bandara 2020 Table 2 p.22 L2 0.0005-0.0008; Gorishniy 2021 Table 13/14 p.18-19 LogUniform[1e-6, 1e-3]; absolute
+    values do not transfer (Adam coupled decay here), so the bounds are a convention"
+  num_layers_dropout: "the section optional (layers {1, 2}, dropout [0, 0.3]) is not searched: a study reads only the
+    sections prerun and final, so layers and dropout stay those of the base config; search_space_lstm_capacity.yaml
+    searches them. Dropout acts only between layers (lstm_model.py EncoderDecoderLSTM: recurrent_dropout = dropout if
+    number_of_layers > 1 else 0.0), so at 1 layer it is a no-op; 1-2 layers (Hewamalage 2021 p.48, second-hand)"
+  not_tuned: "hidden_size 64 (not a sensitive parameter (Hewamalage 2021 p.46, p.48, second-hand after Smyl 2020)),
+    batch_size 128, max_epochs 60, patience 8 (validation stopping tunes the epochs; the share of origins at 60 epochs
+    is recorded), validation_fraction, loss, optimiser, the minimum_* guards"

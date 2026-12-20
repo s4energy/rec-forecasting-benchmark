@@ -1,0 +1,20 @@
+custom_model_name: journal_timestral_209m_ctx4096_generation
+
+model_type: Timestral
+target_feature: total_production
+model_params:
+  model_name: mistralai/Timestral-209M
+  context_length: 4096
+  use_covariates: true
+  fill_missing: native
+  symmetric_averaging: false
+  clip_nonnegative: false
+  device: cuda
+  quantile_level: 0.5
+  random_state: 42
+  revision: 9874d252ab0aae16f7f7c999f98f98d6ad7d8365
+optimized_prediction_length: '72'
+x_features:
+- time
+- temp
+- grad

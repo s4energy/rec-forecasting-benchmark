@@ -1,0 +1,42 @@
+version: 1
+sources:
+  main: outputs/predictions/<grid_hash>
+community_sets:
+  all_scored:
+    consumption: [1, 2, 3]
+    generation: [1, 2, 3]
+community_runs:
+  tuned_nets_vs_zero_shot: [all_scored]
+defaults:
+  source: main
+  window: 26w
+  normalisation: raw
+  levels: ["24-72h", "1", "2", "3"]
+  metrics: [mae]
+  common_start: "2025-06-04"
+  interval_methods: [two_way, block_percentile, t, bca, two_way_mbb4, two_way_mbb8]
+  n_resamples: 2000
+  seed: 20260919
+families:
+  tuned_nets_vs_zero_shot:
+    description: Tuned LSTM and PatchTST-style (transferred configuration, seed 1) against zero-shot chronos2, both tiers; post hoc, descriptive.
+    targets: [consumption, generation]
+    require_same_device: false
+    selectors:
+      lstm@aifs: {arm: lstm, tier: aifs, seeds: [1]}
+      lstm@analysis: {arm: lstm, tier: analysis, seeds: [1]}
+      lstm_hp_transfer@aifs: {arm: lstm_hp_transfer, tier: aifs, seeds: [1]}
+      lstm_hp_transfer@analysis: {arm: lstm_hp_transfer, tier: analysis, seeds: [1]}
+      patchtst@aifs: {arm: patchtst, tier: aifs, seeds: [1]}
+      patchtst@analysis: {arm: patchtst, tier: analysis, seeds: [1]}
+      patchtst_hp_transfer@aifs: {arm: patchtst_hp_transfer, tier: aifs, seeds: [1]}
+      patchtst_hp_transfer@analysis: {arm: patchtst_hp_transfer, tier: analysis, seeds: [1]}
+      chronos2@aifs: {arm: chronos2, tier: aifs, seed_invariant: true}
+      chronos2@analysis: {arm: chronos2, tier: analysis, seed_invariant: true}
+    contrasts:
+      - {name: lstm_tuned_vs_chronos2_aifs, a: lstm_hp_transfer@aifs, b: chronos2@aifs, role: descriptive}
+      - {name: lstm_tuned_vs_chronos2_analysis, a: lstm_hp_transfer@analysis, b: chronos2@analysis, role: descriptive}
+      - {name: patchtst_tuned_vs_chronos2_aifs, a: patchtst_hp_transfer@aifs, b: chronos2@aifs, role: descriptive}
+      - {name: patchtst_tuned_vs_chronos2_analysis, a: patchtst_hp_transfer@analysis, b: chronos2@analysis, role: descriptive}
+      - {name: lstm_tuned_vs_default_aifs, a: lstm_hp_transfer@aifs, b: lstm@aifs, role: descriptive}
+      - {name: patchtst_tuned_vs_default_aifs, a: patchtst_hp_transfer@aifs, b: patchtst@aifs, role: descriptive}

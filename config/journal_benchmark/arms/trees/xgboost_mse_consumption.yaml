@@ -1,0 +1,30 @@
+custom_model_name: journal_xgboost_mse_consumption
+
+model_type: XGBoost
+target_feature: total_consumption
+model_params:
+  device: cpu
+  tree_method: hist
+  n_estimators: 100
+  max_depth: 6
+  learning_rate: 0.3
+  subsample: 1.0
+  colsample_bytree: 1.0
+  reg_alpha: 0
+  reg_lambda: 1
+  random_state: 42
+  nthread: 1
+  objective: reg:squarederror
+optimized_prediction_length: '72'
+x_features:
+- temp
+- total_consumption_lag_1h
+- weekday_cos
+- weekday_sin
+- weekday
+- hour
+- grad
+- grad_lag_1h
+- grad_lag_24h
+- hour_cos
+- hour_sin

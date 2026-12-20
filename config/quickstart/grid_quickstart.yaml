@@ -1,0 +1,56 @@
+# Quickstart grid for the synthetic data of make_synthetic_data.py (README, Quickstart): the three synthetic
+# communities, two weeks of origins inside the synthetic period and three cheap arms. The arm configs are those of
+# the paper; the evaluation window, the training windows, the normalisations and the seeds are cut down so the run
+# takes about two minutes on one CPU core. Pass the data root with --data_root (the README uses data/). Outputs go
+# to outputs/. Run from the repository root.
+evaluation_window:
+  start: "2026-01-01"
+  end: "2026-01-14"
+timezone: Europe/Vienna
+horizon_hours: 72
+origin_step_hours: 24
+feature_lookback_hours: 48
+
+communities: admitted
+admitted_communities_csv: outputs/admitted_communities.csv
+targets: [consumption, generation]
+
+tiers: [analysis, aifs]
+weather_columns: [temp, grad]
+forecast_splice_from_lead_hour: 24
+forecast_issue_local_hour: 3
+forecast_tier_root: aifs_tier
+forecast_tier_file_pattern: "{tier}_tier_{lat:.4f}_{lon:.4f}.parquet"
+
+# `control_arm`: the arm that also runs the training-window and normalisation variants of `control_family`. It is
+# not the scoring control, which is `--control_arm` of the scoring entry points (seasonal_naive_168 in the paper).
+control_arm: xgboost
+training_windows:
+  roster:
+    - 26w
+  control_family:
+    - 26w
+
+normalisations:
+  roster: [raw]
+  control_family: [raw]
+
+seeds: [1]
+seed_parameter: random_state
+
+outage:
+  median_window_hours: 168
+  min_periods: 24
+  reporting_share: 0.5
+
+arm_config_pattern: config/journal_benchmark/arms/*/{config_stem}_{target}.yaml
+arms:
+  seasonal_naive_168: {config_stem: seasonal_naive, stochastic: false, refit: none, covariates: false}
+  ridge:              {config_stem: ridge, stochastic: false, refit: per_origin, covariates: true}
+  xgboost:            {config_stem: xgboost, stochastic: true, refit: per_origin, covariates: true}
+  # A foundation model runs zero-shot; its weights are downloaded on first use (docs/setup.md, Model weights):
+  # chronos2:         {config_stem: chronos2, stochastic: false, refit: none, covariates: true}
+
+mlflow:
+  experiment_name: quickstart
+predictions_root: outputs/predictions

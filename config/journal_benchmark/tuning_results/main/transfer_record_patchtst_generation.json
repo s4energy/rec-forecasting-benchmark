@@ -1,0 +1,659 @@
+{
+  "schema": "tuning_transfer_record/1",
+  "arm": "patchtst",
+  "target": "generation",
+  "tuning_end": "2025-06-03T00:00:00+02:00",
+  "rule_sha256": "0e074e5823affbb0d0d8730522ae78d5217696042ef4aa87684b9903f77eefb0",
+  "selection_tier": "analysis",
+  "donor": "3",
+  "transfer": {
+    "hp": {
+      "x_features": [
+        "time",
+        "grad",
+        "hour_sin",
+        "hour_cos"
+      ],
+      "model_params": {
+        "patch_length": 16,
+        "patch_stride": 8,
+        "num_layers": 2,
+        "num_heads": 4,
+        "batch_size": 64,
+        "max_epochs": 40,
+        "early_stopping_patience": 8,
+        "validation_fraction": 0.1,
+        "context_length": 72,
+        "learning_rate": 0.00031403743680723565,
+        "dropout": 0.3703010526540696,
+        "model_dimension": 128
+      },
+      "source": "trial",
+      "window": "26w"
+    }
+  },
+  "loco": {
+    "1": {
+      "donor": "3",
+      "hp": {
+        "x_features": [
+          "time",
+          "grad",
+          "hour_sin",
+          "hour_cos"
+        ],
+        "model_params": {
+          "patch_length": 16,
+          "patch_stride": 8,
+          "num_layers": 2,
+          "num_heads": 4,
+          "batch_size": 64,
+          "max_epochs": 40,
+          "early_stopping_patience": 8,
+          "validation_fraction": 0.1,
+          "context_length": 72,
+          "learning_rate": 0.00031403743680723565,
+          "dropout": 0.3703010526540696,
+          "model_dimension": 128
+        },
+        "source": "trial",
+        "window": "26w"
+      }
+    },
+    "2": {
+      "donor": "3",
+      "hp": {
+        "x_features": [
+          "time",
+          "grad",
+          "hour_sin",
+          "hour_cos"
+        ],
+        "model_params": {
+          "patch_length": 16,
+          "patch_stride": 8,
+          "num_layers": 2,
+          "num_heads": 4,
+          "batch_size": 64,
+          "max_epochs": 40,
+          "early_stopping_patience": 8,
+          "validation_fraction": 0.1,
+          "context_length": 72,
+          "learning_rate": 0.00031403743680723565,
+          "dropout": 0.3703010526540696,
+          "model_dimension": 128
+        },
+        "source": "trial",
+        "window": "26w"
+      }
+    },
+    "3": {
+      "donor": "15",
+      "hp": {
+        "x_features": [
+          "time",
+          "grad",
+          "hour_sin",
+          "hour_cos"
+        ],
+        "model_params": {
+          "patch_length": 16,
+          "patch_stride": 8,
+          "num_layers": 2,
+          "num_heads": 4,
+          "batch_size": 64,
+          "max_epochs": 40,
+          "early_stopping_patience": 8,
+          "validation_fraction": 0.1,
+          "context_length": 168,
+          "learning_rate": 0.0002325099234216502,
+          "dropout": 0.3617285411369387,
+          "model_dimension": 512
+        },
+        "source": "trial",
+        "window": "13w"
+      }
+    },
+    "8": {
+      "donor": "3",
+      "hp": {
+        "x_features": [
+          "time",
+          "grad",
+          "hour_sin",
+          "hour_cos"
+        ],
+        "model_params": {
+          "patch_length": 16,
+          "patch_stride": 8,
+          "num_layers": 2,
+          "num_heads": 4,
+          "batch_size": 64,
+          "max_epochs": 40,
+          "early_stopping_patience": 8,
+          "validation_fraction": 0.1,
+          "context_length": 72,
+          "learning_rate": 0.00031403743680723565,
+          "dropout": 0.3703010526540696,
+          "model_dimension": 128
+        },
+        "source": "trial",
+        "window": "26w"
+      }
+    },
+    "15": {
+      "donor": "3",
+      "hp": {
+        "x_features": [
+          "time",
+          "grad",
+          "hour_sin",
+          "hour_cos"
+        ],
+        "model_params": {
+          "patch_length": 16,
+          "patch_stride": 8,
+          "num_layers": 2,
+          "num_heads": 4,
+          "batch_size": 64,
+          "max_epochs": 40,
+          "early_stopping_patience": 8,
+          "validation_fraction": 0.1,
+          "context_length": 72,
+          "learning_rate": 0.00031403743680723565,
+          "dropout": 0.3703010526540696,
+          "model_dimension": 128
+        },
+        "source": "trial",
+        "window": "26w"
+      }
+    },
+    "18": {
+      "donor": "3",
+      "hp": {
+        "x_features": [
+          "time",
+          "grad",
+          "hour_sin",
+          "hour_cos"
+        ],
+        "model_params": {
+          "patch_length": 16,
+          "patch_stride": 8,
+          "num_layers": 2,
+          "num_heads": 4,
+          "batch_size": 64,
+          "max_epochs": 40,
+          "early_stopping_patience": 8,
+          "validation_fraction": 0.1,
+          "context_length": 72,
+          "learning_rate": 0.00031403743680723565,
+          "dropout": 0.3703010526540696,
+          "model_dimension": 128
+        },
+        "source": "trial",
+        "window": "26w"
+      }
+    }
+  },
+  "local": {
+    "1": {
+      "hp": {
+        "x_features": [
+          "time",
+          "grad",
+          "hour_sin",
+          "hour_cos"
+        ],
+        "model_params": {
+          "patch_length": 16,
+          "patch_stride": 8,
+          "num_layers": 2,
+          "num_heads": 4,
+          "batch_size": 64,
+          "max_epochs": 40,
+          "early_stopping_patience": 8,
+          "validation_fraction": 0.1,
+          "context_length": 48,
+          "learning_rate": 0.0008282984585175494,
+          "dropout": 0.0796009811535158,
+          "model_dimension": 64
+        },
+        "source": "trial",
+        "window": "13w"
+      }
+    },
+    "2": {
+      "hp": {
+        "x_features": [
+          "time",
+          "grad",
+          "hour_sin",
+          "hour_cos"
+        ],
+        "model_params": {
+          "patch_length": 16,
+          "patch_stride": 8,
+          "num_layers": 2,
+          "num_heads": 4,
+          "batch_size": 64,
+          "max_epochs": 40,
+          "early_stopping_patience": 8,
+          "validation_fraction": 0.1,
+          "context_length": 168,
+          "learning_rate": 0.0009877456560128109,
+          "dropout": 0.18078976423607895,
+          "model_dimension": 64
+        },
+        "source": "trial",
+        "window": "13w"
+      }
+    },
+    "3": {
+      "hp": {
+        "x_features": [
+          "time",
+          "grad",
+          "hour_sin",
+          "hour_cos"
+        ],
+        "model_params": {
+          "patch_length": 16,
+          "patch_stride": 8,
+          "num_layers": 2,
+          "num_heads": 4,
+          "batch_size": 64,
+          "max_epochs": 40,
+          "early_stopping_patience": 8,
+          "validation_fraction": 0.1,
+          "context_length": 72,
+          "learning_rate": 0.00031403743680723565,
+          "dropout": 0.3703010526540696,
+          "model_dimension": 128
+        },
+        "source": "trial",
+        "window": "26w"
+      }
+    },
+    "8": {
+      "hp": {
+        "x_features": [
+          "time",
+          "grad",
+          "hour_sin",
+          "hour_cos"
+        ],
+        "model_params": {
+          "patch_length": 16,
+          "patch_stride": 8,
+          "num_layers": 2,
+          "num_heads": 4,
+          "batch_size": 64,
+          "max_epochs": 40,
+          "early_stopping_patience": 8,
+          "validation_fraction": 0.1,
+          "context_length": 72,
+          "learning_rate": 0.0013324299133869366,
+          "dropout": 0.14295035982291898,
+          "model_dimension": 64
+        },
+        "source": "trial",
+        "window": "26w"
+      }
+    },
+    "15": {
+      "hp": {
+        "x_features": [
+          "time",
+          "grad",
+          "hour_sin",
+          "hour_cos"
+        ],
+        "model_params": {
+          "patch_length": 16,
+          "patch_stride": 8,
+          "num_layers": 2,
+          "num_heads": 4,
+          "batch_size": 64,
+          "max_epochs": 40,
+          "early_stopping_patience": 8,
+          "validation_fraction": 0.1,
+          "context_length": 168,
+          "learning_rate": 0.0002325099234216502,
+          "dropout": 0.3617285411369387,
+          "model_dimension": 512
+        },
+        "source": "trial",
+        "window": "13w"
+      }
+    },
+    "18": {
+      "hp": {
+        "x_features": [
+          "time",
+          "grad",
+          "hour_sin",
+          "hour_cos"
+        ],
+        "model_params": {
+          "patch_length": 16,
+          "patch_stride": 8,
+          "num_layers": 2,
+          "num_heads": 4,
+          "batch_size": 64,
+          "max_epochs": 40,
+          "early_stopping_patience": 8,
+          "validation_fraction": 0.1,
+          "context_length": 168,
+          "learning_rate": 0.00489902872583342,
+          "dropout": 0.12301511219830108,
+          "model_dimension": 16
+        },
+        "source": "trial",
+        "window": "26w"
+      }
+    }
+  },
+  "n_trials": {
+    "local": {
+      "1": {
+        "hp": 50
+      },
+      "2": {
+        "hp": 50
+      },
+      "3": {
+        "hp": 50
+      },
+      "8": {
+        "hp": 50
+      },
+      "15": {
+        "hp": 50
+      },
+      "18": {
+        "hp": 50
+      }
+    },
+    "donor": {
+      "hp": 50
+    }
+  },
+  "label": {
+    "hp": "transfer_supported"
+  },
+  "ratio_matrix_csv_sha256": "f8c9ae33c0370bc1f2b4d085fd1a0ab95477d3cc62d4aa44faa8ef26079ca6c1",
+  "study_records": {
+    "outputs/tuning/main/studies/study_patchtst_generation_hp_community1_r1.json": "2f5659d6d1996c8c2666c6c09edfa3b1b42bd99b1e93480f2a4ec225dd7e723b",
+    "outputs/tuning/main/studies/study_patchtst_generation_hp_community2_r1.json": "0ce43a3d1a1e13d6395dd2c6d7eea4d3f7f0ab20f4698d19a03de476335aa793",
+    "outputs/tuning/main/studies/study_patchtst_generation_hp_community3_r1.json": "0976e520ea7a2c9ce22760c9ca20c18461e64db3ce38ca9b6299dbbfdcd35c80",
+    "outputs/tuning/main/studies/study_patchtst_generation_hp_community8_r1.json": "3a2ec4bcc6fc17fbe18757cb467db21bac294d0ef5436d092214d7c8bc7421ac",
+    "outputs/tuning/main/studies/study_patchtst_generation_hp_community15_r1.json": "b205992ebbbb103ce37562fa970271eae805c33af3796f0cb1b029237a198f27",
+    "outputs/tuning/main/studies/study_patchtst_generation_hp_community18_r1.json": "b5908bc707a84f998567a05bc8839658891d6be60310d1e760abe27d14956d63"
+  },
+  "check_cells": {
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block1/community1_generation_patchtst_hp_default_analysis_26w_raw_seed1.parquet": "9ad274fee17ef501818acae7f8cf1bedeb986c00697f81fdaefe6e98185bfa50",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block1/community1_generation_patchtst_hp_1_analysis_13w_raw_seed1.parquet": "f4936310f8b4232e990a0643fbfbdc76d44329d9a5ca880a641ab213c559ff13",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block1/community1_generation_patchtst_hp_2_analysis_13w_raw_seed1.parquet": "2e47aecf78a28f37756597883f67a492c6ff79570dc2dedbb1e8fa4d58766265",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block1/community1_generation_patchtst_hp_3_analysis_26w_raw_seed1.parquet": "f3b9ef4a1edfec5fcf639bbc2e5cd3a5e28ec9834c7d3e1305be1c3973fa5967",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block1/community1_generation_patchtst_hp_8_analysis_26w_raw_seed1.parquet": "c7d3a5d09ef8e4a590d311c77bb31300757251996799d841c7630a50af69677a",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block1/community1_generation_patchtst_hp_15_analysis_13w_raw_seed1.parquet": "78b4c37ddc96777f5c45ac239d1379769b7b9c27f0bd4e25eff998657f90e2c5",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block1/community1_generation_patchtst_hp_18_analysis_26w_raw_seed1.parquet": "fe8101e33deeaef36e64ee142e019fa83fa8196410abd1f7affda5bfbf5fdd58",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block2/community1_generation_patchtst_hp_default_analysis_26w_raw_seed1.parquet": "51baaea89b7479b8b65b2c1e3a0bffd94235deef0d2fcf5e490fbb998ea7025d",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block2/community1_generation_patchtst_hp_1_analysis_13w_raw_seed1.parquet": "7abf1879ee2c1e8a737da6e08bacbecd75241a26a739a121c6881563ef64909b",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block2/community1_generation_patchtst_hp_2_analysis_13w_raw_seed1.parquet": "eb538819ce340eb0ef49317ed720556a7a3b93a6050ff238278b3761ebb8bbc4",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block2/community1_generation_patchtst_hp_3_analysis_26w_raw_seed1.parquet": "b8311307c56145d74508942a012c67d0e928d965a4da7650b670bf80ffe7632d",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block2/community1_generation_patchtst_hp_8_analysis_26w_raw_seed1.parquet": "b12b8c266675990d2ccc02b4e307417764989c3c3ffaecc93380ce0fd7f0fb59",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block2/community1_generation_patchtst_hp_15_analysis_13w_raw_seed1.parquet": "1ff7ea9614b0e3f98544b737c5924ce696504d1740bdc0b84a436d257b463ee8",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block2/community1_generation_patchtst_hp_18_analysis_26w_raw_seed1.parquet": "2b468d52c8821daebe10c145efbce44975da57475f7aff76b8911f23361eaec1",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block3/community1_generation_patchtst_hp_default_analysis_26w_raw_seed1.parquet": "ec8293ffde702d990f7d388ccd1d8a1e887134c6fb1c3b07bffeb2676f5f7653",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block3/community1_generation_patchtst_hp_1_analysis_13w_raw_seed1.parquet": "85f3781d97777eb6ce9bfc13e125f9b5ac2dbae1eab890732a3b646d8f5b8d00",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block3/community1_generation_patchtst_hp_2_analysis_13w_raw_seed1.parquet": "0b1f3e060318fda0b4773bcc2dc9498c688c62a7a0a5a38a29747e8982b966c0",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block3/community1_generation_patchtst_hp_3_analysis_26w_raw_seed1.parquet": "e39d2fafef15833786198bb9bb1fea9e901ec18d61bfeaeaeb0bd8ac4c98de43",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block3/community1_generation_patchtst_hp_8_analysis_26w_raw_seed1.parquet": "3c505865f14c9cbc3e3b5028b9daabaa4b3d5c49173ef7e8df3bbe8b30bf51cd",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block3/community1_generation_patchtst_hp_15_analysis_13w_raw_seed1.parquet": "baeaa76736bec39237eda229e8ddc4159c1b0719f27509031efa34c23de60c3d",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block3/community1_generation_patchtst_hp_18_analysis_26w_raw_seed1.parquet": "55b6968dbc045ad188a6e24de2c20df87d7973df505c098d3ec4f74fc71619bc",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community1_generation_patchtst_hp_default_analysis_26w_raw_seed1.parquet": "af5ddd9421ac47102897fd4b15e266d0147d25eb91cf1b307be220d481729de1",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community1_generation_patchtst_hp_1_analysis_13w_raw_seed1.parquet": "a80e66d71edb54055509632c0a6fc5906f333778144161cd8bef568ecd7bfcec",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community1_generation_patchtst_hp_2_analysis_13w_raw_seed1.parquet": "f7f30db04383d47e6eec66b87ebc785f1caf35d2d1bd54c65e0372d05f4be8f5",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community1_generation_patchtst_hp_3_analysis_26w_raw_seed1.parquet": "40d0cbb71c8c95cd928b613d29eaefa0e5fc95dd8f6842debb5979d060344dbc",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community1_generation_patchtst_hp_8_analysis_26w_raw_seed1.parquet": "a7f1cbbdf44c1d72a2d622dd84ce2de07d20c9c44d3db67d5ffee380a28bd071",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community1_generation_patchtst_hp_15_analysis_13w_raw_seed1.parquet": "9831310f41bb057c17dee0fd7d4c3d4fc731b8b6b4b9c5ba31b634cdbe912ed1",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community1_generation_patchtst_hp_18_analysis_26w_raw_seed1.parquet": "0084601ebd5300f5d539727ae7fff408ee1987e15ed55fd7d36ca1c30ce9a531",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community1_generation_patchtst_hp_default_analysis_26w_raw_seed1.parquet": "fb4a53f7ad73475ec1e5fa140c4fffadd3aafa8ec97efb0fd07b35aad59e0077",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community1_generation_patchtst_hp_1_analysis_13w_raw_seed1.parquet": "e1e3559788e5fa7e2920693eecc3e8f7d01483ec7d41686e9ee3715872dfed89",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community1_generation_patchtst_hp_2_analysis_13w_raw_seed1.parquet": "a62fe6633af10277b82eb0a0d2b6638681bebf080bcd3c31d399ac322e4e351e",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community1_generation_patchtst_hp_3_analysis_26w_raw_seed1.parquet": "a38b989a647b0f7039de77d02f02034da7862cada954f0fe79686be0dca425e5",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community1_generation_patchtst_hp_8_analysis_26w_raw_seed1.parquet": "1cf0dc3e354d9bdc8fe6bef9540db846bab592a40d8e39a23630fad96c31d11d",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community1_generation_patchtst_hp_15_analysis_13w_raw_seed1.parquet": "d7852ae07c0ae260bb85e09c921a11705ad120469a4dd4a0cb14845e946e0f3d",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community1_generation_patchtst_hp_18_analysis_26w_raw_seed1.parquet": "3836c602f74a75561d644a2e9c5687953e1dee02cf0d1b1115a143e72d7af557",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block1/community2_generation_patchtst_hp_default_analysis_26w_raw_seed1.parquet": "121bcec6204d99a2a10e13aabfae8764097ff99c4cecea789f1754717bdbf1f6",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block1/community2_generation_patchtst_hp_1_analysis_13w_raw_seed1.parquet": "ecc9cb4a4292d1cc54bbda22458d023b13c22e9f702d891b199b535c143ae118",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block1/community2_generation_patchtst_hp_2_analysis_13w_raw_seed1.parquet": "a4a5f19fda0fc4f9db8ac7207fde8389306b3662f32268bd8145aa6a3af31933",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block1/community2_generation_patchtst_hp_3_analysis_26w_raw_seed1.parquet": "25806c14778825fce70b6d32bca96cb1d5687b316ab206aa6a1a25c565a8cdd9",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block1/community2_generation_patchtst_hp_8_analysis_26w_raw_seed1.parquet": "80c7db25dceb4b646dbe4aeadc4db69bd24781203c2abec97b9900253eb539a3",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block1/community2_generation_patchtst_hp_15_analysis_13w_raw_seed1.parquet": "8c68040444bcad2e899f6a33e8de24bd5ee95a2b72c999c29143058f418829e9",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block1/community2_generation_patchtst_hp_18_analysis_26w_raw_seed1.parquet": "2896e8d38e794f0a0bbe205507d97750d5aa582d0e7f769f4fc0f95897e979dd",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block2/community2_generation_patchtst_hp_default_analysis_26w_raw_seed1.parquet": "9b7c70c0781cea499b8b791db525dcbccddf782585850831dff7531199f127c4",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block2/community2_generation_patchtst_hp_1_analysis_13w_raw_seed1.parquet": "f28d080dc36ceb2002010720b8dd885e4f074e319300312e40351b19d9aca551",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block2/community2_generation_patchtst_hp_2_analysis_13w_raw_seed1.parquet": "f76dc1cf540580541b76228bdb85bc01b9ce8987a9e07afe1a4ee2d3fe19739f",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block2/community2_generation_patchtst_hp_3_analysis_26w_raw_seed1.parquet": "57d49caa769a2740c549e645f7499e07b58750026c10b7c88c538cb14ac1e5e4",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block2/community2_generation_patchtst_hp_8_analysis_26w_raw_seed1.parquet": "dc5eccca8c05b662cca0eb7cf3cbdc63a99423f392fb9be138b04fa24894cb4e",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block2/community2_generation_patchtst_hp_15_analysis_13w_raw_seed1.parquet": "af1377bd03d46cba983050bed89a84deaf6ffc88c81730f8ca70c36dcfb6b665",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block2/community2_generation_patchtst_hp_18_analysis_26w_raw_seed1.parquet": "1968b565886a9cd8db7cc48288c3eefed8394f7a07f511e32950c69be453ad1b",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block3/community2_generation_patchtst_hp_default_analysis_26w_raw_seed1.parquet": "71b8d09d90f5610ecf9b2df817f1452d967167939c09062e42544f6d67aef91a",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block3/community2_generation_patchtst_hp_1_analysis_13w_raw_seed1.parquet": "33792d83cae7e3a5c5af7f6e514a0a6acf25883bfea665be63a26f4c174afa6a",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block3/community2_generation_patchtst_hp_2_analysis_13w_raw_seed1.parquet": "677b31c6b12d9052725de62ffd2f4f480fa3471258b864fa17033aa5ad17f5f6",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block3/community2_generation_patchtst_hp_3_analysis_26w_raw_seed1.parquet": "3c254958a39fd46a2f35df9b00717077c80463ca64c84b387ed1bdeebdd0ca5c",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block3/community2_generation_patchtst_hp_8_analysis_26w_raw_seed1.parquet": "f341eb8c904f964649543c89b0b603f811e9bc47a61dcff4d5363d85f259d799",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block3/community2_generation_patchtst_hp_15_analysis_13w_raw_seed1.parquet": "f79ddecf4908481e18c1f914e7787b19cdf395d4662e79ffb0c1de39b6a2009f",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block3/community2_generation_patchtst_hp_18_analysis_26w_raw_seed1.parquet": "f72ef00ae69faa8659dd001620ce247f38845bd1c5e64a1c1d172c922a3b39ae",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community2_generation_patchtst_hp_default_analysis_26w_raw_seed1.parquet": "ff5be73365fc701c53166382669485f9e4079bd3ead8348294dc6b51ff5bcaa0",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community2_generation_patchtst_hp_1_analysis_13w_raw_seed1.parquet": "c428ec56d695232b9370637044150f78388f0ddeeef2f89b77244bc8e842164e",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community2_generation_patchtst_hp_2_analysis_13w_raw_seed1.parquet": "efa49eaa5d8576e3dcabb2026f826e0b815db1061f4b352b78a52dde6790262c",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community2_generation_patchtst_hp_3_analysis_26w_raw_seed1.parquet": "7343140c9161da738fb0904f34902d12be89983068fbcf4e81dc6385b2236746",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community2_generation_patchtst_hp_8_analysis_26w_raw_seed1.parquet": "5b7e7c016f62f18e14e79d1f6b17f6e9ce95a92555ed29c5d51a689b2ad55776",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community2_generation_patchtst_hp_15_analysis_13w_raw_seed1.parquet": "be8c8d67b20cae58d7949b5d0ece56dbad853d4870b432578c637920c0303ed8",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community2_generation_patchtst_hp_18_analysis_26w_raw_seed1.parquet": "06b54e2ed0c254931bf90337b4ac47951a20f2d5149f70319b4889502a75d4a3",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community2_generation_patchtst_hp_default_analysis_26w_raw_seed1.parquet": "c94b731a3d21a98b8d9608e128f8666de801df6a01fa87c5ccb79f0ed80c88dd",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community2_generation_patchtst_hp_1_analysis_13w_raw_seed1.parquet": "9910f98fcaa72e3e2af4aa9b60bd23eaeb6681b5b594d5e70b807e395266ce70",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community2_generation_patchtst_hp_2_analysis_13w_raw_seed1.parquet": "3dadd9c5e86b078620300c9779d197f629c65fccff8f6939044fb081265c0557",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community2_generation_patchtst_hp_3_analysis_26w_raw_seed1.parquet": "af043696f3b1be9a66c93776cb48a7a5bb0887ba564f4e86993cda3e10de85ab",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community2_generation_patchtst_hp_8_analysis_26w_raw_seed1.parquet": "3807f85d3a54502b4cafd8bf5f2c742644f07e5144a62a2c96f7b8e6747474ec",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community2_generation_patchtst_hp_15_analysis_13w_raw_seed1.parquet": "c30e4ef0a1056dab0db2c6bbb0cc884d631c8ad5f668a58bfff58f0fb69d1e3c",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community2_generation_patchtst_hp_18_analysis_26w_raw_seed1.parquet": "601bad5151fc5a4756ee4720c497c727f2578ac1ac0f55f8af183d7e459358df",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block3/community3_generation_patchtst_hp_default_analysis_26w_raw_seed1.parquet": "625245b896a68cdcf12d9f13965feb071ff222442b3ede6d7fff1ae8097f209e",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block3/community3_generation_patchtst_hp_1_analysis_13w_raw_seed1.parquet": "ea1b7883f98099f8677c4530efe1a2e32e7ed37af1f934a43da04074916c218b",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block3/community3_generation_patchtst_hp_2_analysis_13w_raw_seed1.parquet": "719d04c44167b77bb8ad30324c5709f038184902f1edd89d7da13758617b7e67",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block3/community3_generation_patchtst_hp_3_analysis_26w_raw_seed1.parquet": "af12ecaaa2b81aed5dd20540bb93f5ea43390b96d75536aa497e29f0f2e7abf7",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block3/community3_generation_patchtst_hp_8_analysis_26w_raw_seed1.parquet": "657adaf8a2d91d63173e3e48e8bab6c005137b1731d1f56ae84964b8ed749152",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block3/community3_generation_patchtst_hp_15_analysis_13w_raw_seed1.parquet": "dc147fb8186b070deef45336f75f2f6b6b07cb2335f6f974d4613d0ec892d843",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block3/community3_generation_patchtst_hp_18_analysis_26w_raw_seed1.parquet": "7cce2d77006bdd3fe59ac83fc222b2cd064314a0e9ce4601983aec412e09bfe7",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community3_generation_patchtst_hp_default_analysis_26w_raw_seed1.parquet": "3a1ff3fc047c06b5708bb1b1158c3bb607256603f1fc993df43cded962036d09",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community3_generation_patchtst_hp_1_analysis_13w_raw_seed1.parquet": "8ce69bc8042a8df0c896d8d327de7717561b18cc974ed188668ee4a9115398b9",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community3_generation_patchtst_hp_2_analysis_13w_raw_seed1.parquet": "f8bfc7ac2c505c23db62f679b5a55f35aaa3e7ce1323371d56d549c79561300b",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community3_generation_patchtst_hp_3_analysis_26w_raw_seed1.parquet": "194d298914e241c0dc4ac32a2984ecbbfab4cb566c290e6bc1b6747cf7816a13",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community3_generation_patchtst_hp_8_analysis_26w_raw_seed1.parquet": "62b30dd3bc40b368d3f9039fd495d4ff4e75a30775d08352c70f14857295497b",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community3_generation_patchtst_hp_15_analysis_13w_raw_seed1.parquet": "4200580f6a5d03808d80c283ca399444a4cc00ddf48d2b7566a7de6236c4d565",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community3_generation_patchtst_hp_18_analysis_26w_raw_seed1.parquet": "20c6b795e7fb54bf918d8851354124c501fb5797bf062e020bacfe61d8eb9d21",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community3_generation_patchtst_hp_default_analysis_26w_raw_seed1.parquet": "28d43fec84aef2f8c4e3022f3bfd2f023a084162d0d32ca4ff686509c99116f1",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community3_generation_patchtst_hp_1_analysis_13w_raw_seed1.parquet": "2349c1165ca28cbe6039ed2153c981c52debebc8e7d0e1ee5071d794b17c0767",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community3_generation_patchtst_hp_2_analysis_13w_raw_seed1.parquet": "eb39e6c98777cb3c56337e823222f25732f6d0222dee87842bbccffd905d26e7",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community3_generation_patchtst_hp_3_analysis_26w_raw_seed1.parquet": "decad698cda1abcfe69de9da4f10faa19faf601db58686d544241034c9b3251d",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community3_generation_patchtst_hp_8_analysis_26w_raw_seed1.parquet": "8d9f8bc231398db1a91a23b0bfc7c21ce5ce466f028fcc8c40765a0c847d9c3c",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community3_generation_patchtst_hp_15_analysis_13w_raw_seed1.parquet": "7f181638fd8e0746d5430d3968e56f1d707d6f22bb4666c25e40cc236397b662",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community3_generation_patchtst_hp_18_analysis_26w_raw_seed1.parquet": "a25cfce0e0279692baeb1b95efebe3716a5a83fbd696a4c56e97b1460698c7bf",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block1/community8_generation_patchtst_hp_default_analysis_26w_raw_seed1.parquet": "9cda867db98598eddeaa6d3ee004ca848ce3b7b6214bb042cf85d6570cea170f",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block1/community8_generation_patchtst_hp_1_analysis_13w_raw_seed1.parquet": "f4dffa7264c4be2f35c866765cffce10ae86a6d0ea4319bd802402c9eb20d8f0",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block1/community8_generation_patchtst_hp_2_analysis_13w_raw_seed1.parquet": "4df5a0a82642a858d21f664d97fa30e7c09313543b69106caa493bd37257e13c",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block1/community8_generation_patchtst_hp_3_analysis_26w_raw_seed1.parquet": "29f416cdf4d53d35c91c3cba0315740cb7d5e96c7d26b27b807863b0f1332916",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block1/community8_generation_patchtst_hp_8_analysis_26w_raw_seed1.parquet": "385c1c5b051ac05037bf5e6af6da8abd1fd9f0ba3e025619677b1969d1217a17",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block1/community8_generation_patchtst_hp_15_analysis_13w_raw_seed1.parquet": "443dd1a9f8c4b602f51be3a99397c967b271844abe5e5df426523a352588ec1b",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block1/community8_generation_patchtst_hp_18_analysis_26w_raw_seed1.parquet": "755d8cd445c9c81321879fbad2f3bbc842d906904a1b7275a32ffb955ef4e6cc",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block2/community8_generation_patchtst_hp_default_analysis_26w_raw_seed1.parquet": "9abef3f99eeddf32d3233e279a8428af74e01645e40afeffb3f776bfce1101a7",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block2/community8_generation_patchtst_hp_1_analysis_13w_raw_seed1.parquet": "9bef6572a7585d2c27fdc4e48c8648dee842851e3b66d17a74e94d1b9fc96573",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block2/community8_generation_patchtst_hp_2_analysis_13w_raw_seed1.parquet": "d202d9b44f478fc2e93bb73403625dc257c78699d19e4340dc355146ecccdffe",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block2/community8_generation_patchtst_hp_3_analysis_26w_raw_seed1.parquet": "ab1c3219dfcdf0a43f7db1689d95fc37649161aa0c4d6d402e2fcd0c3f7305e4",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block2/community8_generation_patchtst_hp_8_analysis_26w_raw_seed1.parquet": "53a89672f0ce1ab3856947ee90b913a9088380600e30c0945e855465041612ec",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block2/community8_generation_patchtst_hp_15_analysis_13w_raw_seed1.parquet": "46c0b2af2e86565f0da3d1358d2cf0a6303213a018fc8c060f1b1ab186006a05",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block2/community8_generation_patchtst_hp_18_analysis_26w_raw_seed1.parquet": "69b52517a9c515f82e7721bafea5ae97e5c749032283195e2bfaeab6cce7ae03",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block3/community8_generation_patchtst_hp_default_analysis_26w_raw_seed1.parquet": "71358db6c504fef3104f2d6c41b8bea61df45fd78271c024cbcbdef89d9cffac",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block3/community8_generation_patchtst_hp_1_analysis_13w_raw_seed1.parquet": "59ff0dc3f58ed2fe71ea6092e637288d750d011640614304f6d24d5b23270049",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block3/community8_generation_patchtst_hp_2_analysis_13w_raw_seed1.parquet": "51fab5589162c25bbbde2cd18092c429f4b1dc0018a20277adca547c5e333c63",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block3/community8_generation_patchtst_hp_3_analysis_26w_raw_seed1.parquet": "8806c316f51c0bc2b0e2a0d5fccb61cb0617aa0165b608fc68eda936f9732059",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block3/community8_generation_patchtst_hp_8_analysis_26w_raw_seed1.parquet": "ce3ae3c218736f8d7779048956a3c416de4fd9866c7f6ec86002f3b6aabcac04",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block3/community8_generation_patchtst_hp_15_analysis_13w_raw_seed1.parquet": "95e098c733631c54e6884cd85a2e672c45d1f83e57fe2783e8ccfad70004b0ce",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block3/community8_generation_patchtst_hp_18_analysis_26w_raw_seed1.parquet": "6dc715934d3deb2b7e49686ad2d7ab2dd52f3a0a72467769d1d9f4663705d9fc",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community8_generation_patchtst_hp_default_analysis_26w_raw_seed1.parquet": "a01ddea27c09aa8a50104e635b875eeb1e5c738c64ca10ac4dfa96b824269e9e",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community8_generation_patchtst_hp_1_analysis_13w_raw_seed1.parquet": "0a1a67c51db93735ec224a7634bbd94ce56920ef3a333ac06f4049dc6a07f15d",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community8_generation_patchtst_hp_2_analysis_13w_raw_seed1.parquet": "680dac9388bf7f53f4f932c7db586ebd53dbdc5426c58c77174ad6cf9a9fdf59",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community8_generation_patchtst_hp_3_analysis_26w_raw_seed1.parquet": "7ddb20cdb9bc500183087dd0a395b17dc0dc7cbf1f148df8bc74596e1611d6cc",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community8_generation_patchtst_hp_8_analysis_26w_raw_seed1.parquet": "c45de49bd939498124dff5a3b00e2257bb2d7b26edcab218d4ef1ba7a74d451f",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community8_generation_patchtst_hp_15_analysis_13w_raw_seed1.parquet": "9f97b6592d67df7b7e2fe44cedbe0b0003eaf88d19bcbe80700648a904fdebad",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community8_generation_patchtst_hp_18_analysis_26w_raw_seed1.parquet": "c16e8f872dcbe291a01e3acd0b774b8a8d0b2bf13859cba91464680fe0ec59b7",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community8_generation_patchtst_hp_default_analysis_26w_raw_seed1.parquet": "384ee051f8a7bd889b606d375318d1f60053560dfc779e7968acdc4cf1d66423",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community8_generation_patchtst_hp_1_analysis_13w_raw_seed1.parquet": "4ed9d659a5d64ef009dff614881192f6966a9047b25f79dd71c681e6a8f338ca",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community8_generation_patchtst_hp_2_analysis_13w_raw_seed1.parquet": "ad46a63ae4685cd48b7092e33ef19c9a1af8d3b12bb17c86abcc58637badec57",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community8_generation_patchtst_hp_3_analysis_26w_raw_seed1.parquet": "ab747f6de675094fcce611431a1eedac2895bee1e58f67b17bac0e553be2bd76",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community8_generation_patchtst_hp_8_analysis_26w_raw_seed1.parquet": "d7fd445c595280cbca87286ef590678aed10cdeddaad538f4a1020f3b01efb34",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community8_generation_patchtst_hp_15_analysis_13w_raw_seed1.parquet": "039467f9d47946f76bb3fdc2e6158aa25de9232a2196aa8a94b7ef093e1f5766",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community8_generation_patchtst_hp_18_analysis_26w_raw_seed1.parquet": "e5d679dbf444ac09da28845040a9a8d65dbb368292b853834982848d30f2ad80",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block3/community15_generation_patchtst_hp_default_analysis_26w_raw_seed1.parquet": "fbdaf4a4be151e15c00b823087df238da2c009d12b4975b6117bb25329aed499",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block3/community15_generation_patchtst_hp_1_analysis_13w_raw_seed1.parquet": "a51d3e7730512ca277d678ff6b737edef05ceaa92a96e2eaa651ccfa092ba32b",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block3/community15_generation_patchtst_hp_2_analysis_13w_raw_seed1.parquet": "5536b3eb12d137bd832a5cd87146fb434f5f232f94676d414c7eec31689e7d48",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block3/community15_generation_patchtst_hp_3_analysis_26w_raw_seed1.parquet": "5caf75694bd31ad12dd6a4802dfea7df1699ffe637ea858668d630d21bdb54bc",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block3/community15_generation_patchtst_hp_8_analysis_26w_raw_seed1.parquet": "2f03271fa23e32aaaff2b445c6b8fe508e9dad9c35db6c429a549c5c421f8ead",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block3/community15_generation_patchtst_hp_15_analysis_13w_raw_seed1.parquet": "4e27750d3292b836f1a29dc86e1fd31a211d081ad2636819851366fc789cbf66",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block3/community15_generation_patchtst_hp_18_analysis_26w_raw_seed1.parquet": "a0b1ffdc37d9916608d91849dd46657a2033031ff24d1853694f7655ab5fbbb9",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community15_generation_patchtst_hp_default_analysis_26w_raw_seed1.parquet": "22745affe70dd17c694a900b88d3a72d691e1978ee5dbefee649d663acaf6896",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community15_generation_patchtst_hp_1_analysis_13w_raw_seed1.parquet": "bb146481ee0b9898e649475c3c244cfcdb53e3efff0b740618f64560d9669795",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community15_generation_patchtst_hp_2_analysis_13w_raw_seed1.parquet": "a841f7db378d1e10dd3ec9f6c0fd4a53b4e527a34c151652f67378c00b2ac1f7",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community15_generation_patchtst_hp_3_analysis_26w_raw_seed1.parquet": "221bba14b864046ce772d1dea48b27fdeac73d33f242b353000f6fe70031a177",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community15_generation_patchtst_hp_8_analysis_26w_raw_seed1.parquet": "8950322bfa573752b3267078a0145bd8a9912f698195b834433165722ce70af5",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community15_generation_patchtst_hp_15_analysis_13w_raw_seed1.parquet": "742155b9ee99485446019e178a67821e30c2cdeb58ffbfa0dc1ba75ebbca9843",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community15_generation_patchtst_hp_18_analysis_26w_raw_seed1.parquet": "1e751fecb89b43aff3c428bddd24790e25fd71e89965154190c926e0e8f9513a",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community15_generation_patchtst_hp_default_analysis_26w_raw_seed1.parquet": "052d2c9b73083dfa9937df868bd3efa857530d86573733b70421b60575668ccd",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community15_generation_patchtst_hp_1_analysis_13w_raw_seed1.parquet": "87b06b70975ed483e05283b39db3255c902833b97313d3734de4c1ad00f1b767",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community15_generation_patchtst_hp_2_analysis_13w_raw_seed1.parquet": "2e8f5ef3d87fda573cd92a30e3137963f24968c6ed1408d8a2fe861546c2489b",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community15_generation_patchtst_hp_3_analysis_26w_raw_seed1.parquet": "2e251ddaa3240d8d2c8c11180be87996e9d3677bcc292c36ddab7c9ac25aa440",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community15_generation_patchtst_hp_8_analysis_26w_raw_seed1.parquet": "a8369299c39dd70ed43ce156b8e805170ed2add187583e6ff9f45220f70909bd",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community15_generation_patchtst_hp_15_analysis_13w_raw_seed1.parquet": "b898fa7620aea61db901bff72b9122bf6d0e402e2990625b8bab38d690725556",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community15_generation_patchtst_hp_18_analysis_26w_raw_seed1.parquet": "c576a7be9856e7d2762d520d99d0839d4133938ebc6d157da273501e175c18b9",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block3/community18_generation_patchtst_hp_default_analysis_26w_raw_seed1.parquet": "b02b8726aa4ddfcc9c18d8111995366c0b61d1682fd94da99523d1a5f4426e78",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block3/community18_generation_patchtst_hp_1_analysis_13w_raw_seed1.parquet": "ea9f950a52cd12360ad63934ff7d292e05f02328fb01e5b3bd620f0d5449b9c8",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block3/community18_generation_patchtst_hp_2_analysis_13w_raw_seed1.parquet": "daf6ad1d9630157f5eaa84e4f5b958ba6c76ab4b809635483c2ba2cf795914c7",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block3/community18_generation_patchtst_hp_3_analysis_26w_raw_seed1.parquet": "8ec5e295f9fd21d329e4ccf95920a5e7d6b135ec3030667224bab9204d5a16ae",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block3/community18_generation_patchtst_hp_8_analysis_26w_raw_seed1.parquet": "2b1b475f0a0909a9e8ac918312f636e552e99c6d51371b7c487f94a493b8f979",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block3/community18_generation_patchtst_hp_15_analysis_13w_raw_seed1.parquet": "f899026973208fe20400de9b719b71312072b597eb2c76e432a35d081ed06557",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block3/community18_generation_patchtst_hp_18_analysis_26w_raw_seed1.parquet": "1ab632efa9bc211b4d61edae8cebcfe53ee39bf44190e988693722bb20c7fc50",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community18_generation_patchtst_hp_default_analysis_26w_raw_seed1.parquet": "733c89fc2768e4f906f95efbd2b65bb5e4f86b6482d656d3eaf5ffab3927431c",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community18_generation_patchtst_hp_1_analysis_13w_raw_seed1.parquet": "ca66e5ba0c552859bf4bfc664649f1ba0740615f2c6806a76c461da55aa4d0a2",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community18_generation_patchtst_hp_2_analysis_13w_raw_seed1.parquet": "ac083c28a25739b7796215be3c78ba68df4cd5492131c596a1e2dbc68674392f",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community18_generation_patchtst_hp_3_analysis_26w_raw_seed1.parquet": "37b7ea3b1000a869935bb4318c1c0040bec6f4ab8bb6712f978532d28c7d92cf",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community18_generation_patchtst_hp_8_analysis_26w_raw_seed1.parquet": "a6b4e9cadc2434fa6fc124cec3717cb3c3f3e05bbe65726293f51bd6b9fc8d85",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community18_generation_patchtst_hp_15_analysis_13w_raw_seed1.parquet": "6cde222f2a87cbae0031fd714b613f6d140aa052fa7c4b365dc5a7a22e2bd5e3",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community18_generation_patchtst_hp_18_analysis_26w_raw_seed1.parquet": "93c0a0a93afbb790f806a246a9616ebe221a092c61a9ae53990f6e1d238193bf",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community18_generation_patchtst_hp_default_analysis_26w_raw_seed1.parquet": "d6fc2fc706c601affb44340b6e7627a6dfcb235a5966053d48733b79fc7e5744",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community18_generation_patchtst_hp_1_analysis_13w_raw_seed1.parquet": "1ceda4f1de85ae0de88cd0c992a16f4f190c707386ea5d0aacefbff2081b076c",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community18_generation_patchtst_hp_2_analysis_13w_raw_seed1.parquet": "76f102adac58adf04679dab440a044d18c75770ffe7261b55b4e71171672104d",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community18_generation_patchtst_hp_3_analysis_26w_raw_seed1.parquet": "cd8c3bceda9a6f2dee1351f4edce093ae2a4f882c490b16b66629d9e827350c9",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community18_generation_patchtst_hp_8_analysis_26w_raw_seed1.parquet": "03f7f5a875188d2e85735183de21ef6cbdacc507d5a6582365fe1d8fd4b6b7d2",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community18_generation_patchtst_hp_15_analysis_13w_raw_seed1.parquet": "3a9b61e2b07ea025e8356caa1839c6a013c35eecf4928d71e9838a32a6b9f5bb",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community18_generation_patchtst_hp_18_analysis_26w_raw_seed1.parquet": "0bb6f4b596305acf402066d0098a54169a249b4202aa4d0823c3956cd485a5d3",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community1_generation_patchtst_hp_default_aifs_26w_raw_seed1.parquet": "589a4c0a7db2c5f0041902c52cb5c65eae7e771817841a77e46a72cf83747a53",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community1_generation_patchtst_hp_1_aifs_13w_raw_seed1.parquet": "71e12c719991457974a460b8922713b48c7dc8099992c50f3540c2b1bc3ff373",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community1_generation_patchtst_hp_2_aifs_13w_raw_seed1.parquet": "e63ed827ba91ea9a56176bb8392e7dc2cefada912dd4847c43ab10ae201cf400",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community1_generation_patchtst_hp_3_aifs_26w_raw_seed1.parquet": "36d0ebe0e1c90bd13734abab02b5a396e7ccb38e3cc2f98727ec58a429e0a2ac",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community1_generation_patchtst_hp_8_aifs_26w_raw_seed1.parquet": "3c20f4b9dd14badf22c93ec6e32dabfe79bb95053b803ed2bbc0ed4283536ceb",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community1_generation_patchtst_hp_15_aifs_13w_raw_seed1.parquet": "fb5752898acc0bc60c0b79fb0ca26095e08d0d35ea018f07bb9bd4aaf0c59bbe",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community1_generation_patchtst_hp_18_aifs_26w_raw_seed1.parquet": "31cc765ce55b95991a5fd9750840c701599e4e046ab6d43f9f3c5caa5b910a09",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community1_generation_patchtst_hp_default_aifs_26w_raw_seed1.parquet": "0a1100d75d985bb4a7ae12cdaa5ab1736c6ce3e9899c1d8359141bab158ce4ea",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community1_generation_patchtst_hp_1_aifs_13w_raw_seed1.parquet": "4cbbab88e9aa42b4f4bc3e4923e4e55fa285381b77f7833b2edea79b5b7e3019",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community1_generation_patchtst_hp_2_aifs_13w_raw_seed1.parquet": "e7ab4fe5433f728fd7e713a4c2214872d528e373a1d499610b4e80b6084705ae",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community1_generation_patchtst_hp_3_aifs_26w_raw_seed1.parquet": "4c8ed8b8b9d5518bbc3adf46a7dd308f31fc95b1f28f4a08d38ed5514ce65080",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community1_generation_patchtst_hp_8_aifs_26w_raw_seed1.parquet": "561977ba72a0f8e63b95f351f65e80ceb86e804ffa56edbfb8db806bf8ae94ad",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community1_generation_patchtst_hp_15_aifs_13w_raw_seed1.parquet": "bd1516ff659a88e8d16a378e10e43249f1cdb6ce3e606035c85c53e1084cfb4e",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community1_generation_patchtst_hp_18_aifs_26w_raw_seed1.parquet": "787b53fd1f1462c60d450eb5e89269888b1b96daf3c45819e3751ccb757134d2",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community2_generation_patchtst_hp_default_aifs_26w_raw_seed1.parquet": "8228eb1b390179cfb58ca09e83fc99876bbd33e6b8b5df92b417aea88ee7a3f5",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community2_generation_patchtst_hp_1_aifs_13w_raw_seed1.parquet": "dfd04bab4d1f5f9a52b59e65b965c151fe35ca3feed7f1a3e9dfed6e7e14a97f",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community2_generation_patchtst_hp_2_aifs_13w_raw_seed1.parquet": "e0354459475fd699061b9f493fd9171658aab46d708324d6b8d9d5390975de3d",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community2_generation_patchtst_hp_3_aifs_26w_raw_seed1.parquet": "3792e52b3ee6bda9b860441dc3009d4191a943864b493df8f5a763ff02098388",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community2_generation_patchtst_hp_8_aifs_26w_raw_seed1.parquet": "f25fb99ce16d092c801c6f547b545e529345dfaca0b67888828b7a986d17d312",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community2_generation_patchtst_hp_15_aifs_13w_raw_seed1.parquet": "97c47364f524a3351b894b479851582e5742cc467b57a0514b3264fa67d104ea",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community2_generation_patchtst_hp_18_aifs_26w_raw_seed1.parquet": "38898d14d882ab333a73806b1bb006fb110c1018a363f06efa73ccf75011afaf",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community2_generation_patchtst_hp_default_aifs_26w_raw_seed1.parquet": "1b88c1bd87b870edb85a0121ea66eb0762b4c095b802cf04adc88f611345de13",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community2_generation_patchtst_hp_1_aifs_13w_raw_seed1.parquet": "ddf6f24b6089abf75136c5b323511f61d7979f2d8799525fe20ebc3e17bc0a82",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community2_generation_patchtst_hp_2_aifs_13w_raw_seed1.parquet": "e0b7815a7ed44eaa7d1580d4f0485e0115eb651173649bb3a1e1447c9523862b",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community2_generation_patchtst_hp_3_aifs_26w_raw_seed1.parquet": "11556dcead3ffe75a6ee91215a7445b065d5f012517f67e583590aeb184fb6b6",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community2_generation_patchtst_hp_8_aifs_26w_raw_seed1.parquet": "b951475e38ec8f84ebddaad0d43792147d34e2cb5cb663cfc6414a40030b75db",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community2_generation_patchtst_hp_15_aifs_13w_raw_seed1.parquet": "860c995f63dafd411115199a5412131f22ca9fd8a7468f988d970d3d387b8167",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community2_generation_patchtst_hp_18_aifs_26w_raw_seed1.parquet": "d064d7f79fa8b960188f66b5276197d04e86005cf136085f8b4be4bb94f0a440",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community3_generation_patchtst_hp_default_aifs_26w_raw_seed1.parquet": "f478923ba778e7bc09e158b53b5ea18f20ce3044e9f75004bb7e5d4aead88aeb",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community3_generation_patchtst_hp_1_aifs_13w_raw_seed1.parquet": "51b08355f51af96315565b33956588317150c90406fb343dae2ed58f1e208af0",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community3_generation_patchtst_hp_2_aifs_13w_raw_seed1.parquet": "1548ee98c25042bb8d41f07e536596724ad7ffa9acf1d11ba9100e239ed515d4",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community3_generation_patchtst_hp_3_aifs_26w_raw_seed1.parquet": "f153eb42d91fe5fe97b99279274e6ae1929b468e85807a5bcdec0ff1d043175d",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community3_generation_patchtst_hp_8_aifs_26w_raw_seed1.parquet": "70e2e3baf24295b2cd1411d92007ccc39cc6321ea6c6a7de760d9a7316a9aca1",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community3_generation_patchtst_hp_15_aifs_13w_raw_seed1.parquet": "b9261944e5f8a2d67283fdebc8ce743c1f9602e7cc2c9c5fab37fc1b2581085e",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community3_generation_patchtst_hp_18_aifs_26w_raw_seed1.parquet": "afbd01c5fb8a3de0285c652666105df266b1cc75903040d3e832eef74d58ab7f",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community3_generation_patchtst_hp_default_aifs_26w_raw_seed1.parquet": "9dfb5b3b0d65e5425bca3735fa324125f240e534a3b38fe7af6185dba24dc205",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community3_generation_patchtst_hp_1_aifs_13w_raw_seed1.parquet": "ba03dc0d7fd938147b66945178d0d63e5b590ff5bb601754148f321085cb0043",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community3_generation_patchtst_hp_2_aifs_13w_raw_seed1.parquet": "5b895ca1f054bbbd9761d560c65371a69fa1278c2cb2e0ac36e60276d3f71def",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community3_generation_patchtst_hp_3_aifs_26w_raw_seed1.parquet": "7c5880361ceb1391d3be16e5cd9c8a4427124f2d2f93f671f4da865eefdfcfbf",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community3_generation_patchtst_hp_8_aifs_26w_raw_seed1.parquet": "087fd196a39af9ae4af15ecba71ebd273c4dd996749d85dce0e91d6721220847",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community3_generation_patchtst_hp_15_aifs_13w_raw_seed1.parquet": "90fb192190f8678a54418e412103bcc239e86393175746c1281369121fe8537c",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community3_generation_patchtst_hp_18_aifs_26w_raw_seed1.parquet": "46abed80f0c30af05ad23a8aa2ce803866d008dcfaa9964a952f516a2fa96d1c",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community8_generation_patchtst_hp_default_aifs_26w_raw_seed1.parquet": "4b82b606ba4adc6a89fb6ef6d0201bcebeb34206ad3e54c20f5e13c2b0f208d9",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community8_generation_patchtst_hp_1_aifs_13w_raw_seed1.parquet": "10393f6f27fab62008017a350a7166f2cd8330fe3b9335800814363a3b50fb9c",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community8_generation_patchtst_hp_2_aifs_13w_raw_seed1.parquet": "74d0f6a4732bb8a8c4c811aa2a102bff0cfc9f5daf08b1b49721492a77c00522",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community8_generation_patchtst_hp_3_aifs_26w_raw_seed1.parquet": "35726a201dad29874516eb553dfa19154e68985f4bf878384d806881ff7b2103",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community8_generation_patchtst_hp_8_aifs_26w_raw_seed1.parquet": "4fd8e06c0168059d4299a2b5486e5a7eb4de6e535cb687dbdb8b515face0972a",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community8_generation_patchtst_hp_15_aifs_13w_raw_seed1.parquet": "2f040f62fcc1cfa00197e43afb8aa1e1042f4efc0208b1ab4c4ce97cd28a3e11",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community8_generation_patchtst_hp_18_aifs_26w_raw_seed1.parquet": "d5dd7a3f9d1aa4d668556a2af96695696c66f360f99180dbdb39a881211f986d",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community8_generation_patchtst_hp_default_aifs_26w_raw_seed1.parquet": "9f4dc7638635a3d7568ca82338613ab7ebcc7b00f423ebb009a06c3d6e6e54fa",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community8_generation_patchtst_hp_1_aifs_13w_raw_seed1.parquet": "7e3cc79ec7e7184a40c392b7838cdb794b7e16c3603d388205ef3b941d067c8a",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community8_generation_patchtst_hp_2_aifs_13w_raw_seed1.parquet": "029eb49de3e843dc17a80001e15c5f16c0305d23906acb151a911f83ac8a64a4",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community8_generation_patchtst_hp_3_aifs_26w_raw_seed1.parquet": "1fe3ba4a8254c6eb597d47c199b20947ab961edfd38ead8932eab17708b34f4c",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community8_generation_patchtst_hp_8_aifs_26w_raw_seed1.parquet": "cbfe11a27f96d918009a4b158abf137a0521713c1eb412847d0925afe01d0c8b",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community8_generation_patchtst_hp_15_aifs_13w_raw_seed1.parquet": "98f06b141f1678c4f751aceb97f860a37b63711b98be28853da54db61ddc9c7b",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community8_generation_patchtst_hp_18_aifs_26w_raw_seed1.parquet": "0c47265718997a50ac77d200b9954404d9889c108998165c7307f3486b1d6ded",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community15_generation_patchtst_hp_default_aifs_26w_raw_seed1.parquet": "7bbd4b4367e3e5bc141b984604e8b62ae2fb404820030523e4535c616e0c0aea",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community15_generation_patchtst_hp_1_aifs_13w_raw_seed1.parquet": "3788e475cf2dd3bbfebc3a5d265e170a1c46b3748442d8ca5781b7cce54986e2",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community15_generation_patchtst_hp_2_aifs_13w_raw_seed1.parquet": "868688b5ffd369dba56f452b3286fe2f299d025d8f32e19aac2e01a40ec5c5fd",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community15_generation_patchtst_hp_3_aifs_26w_raw_seed1.parquet": "d5e23dcff802057fefa94a3768a2d1a94892f93eaa87a24d30fb69789f61648a",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community15_generation_patchtst_hp_8_aifs_26w_raw_seed1.parquet": "c9c0eeb2bf2eb86872df8ae8292deb66287b2948fcac8e132c4ada6059e7ad83",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community15_generation_patchtst_hp_15_aifs_13w_raw_seed1.parquet": "1399c11d31ae1e03d0195a0e94dbfc5bb102e0709cd280a67af09b46f2e2fe99",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community15_generation_patchtst_hp_18_aifs_26w_raw_seed1.parquet": "6a41e3c6eaef7fd5bc20c4aa767005c69d009f45afb0241f1708e063a643b113",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community15_generation_patchtst_hp_default_aifs_26w_raw_seed1.parquet": "f920fc3414f9e57c8ac187bee9202116310f0465588b9a05994f371e969df478",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community15_generation_patchtst_hp_1_aifs_13w_raw_seed1.parquet": "dbfe00ffa24b1b45fe11e9d9cf6f38768b82d636a7fa96d0d556c942d488955c",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community15_generation_patchtst_hp_2_aifs_13w_raw_seed1.parquet": "48aee14e7cdf263b991a456bc4b45e5f9c323adeb77b8cb39e443cb69803868f",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community15_generation_patchtst_hp_3_aifs_26w_raw_seed1.parquet": "038dbb8e716e73fed706c1374eacf226addf4b20766d948dcd0f63d307c23d79",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community15_generation_patchtst_hp_8_aifs_26w_raw_seed1.parquet": "3b9116565e988f912c34f3facbdd4899dabc89953946670df4c5008796294fc5",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community15_generation_patchtst_hp_15_aifs_13w_raw_seed1.parquet": "73a2978d7756d5b5339af5eae0501b93b49bd74aa9b0b895d78284d5b8f75d9f",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community15_generation_patchtst_hp_18_aifs_26w_raw_seed1.parquet": "c23f1e7270e9eeddaca658be37f981cfeb0403d9a39c1faff456e5371cdc602f",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community18_generation_patchtst_hp_default_aifs_26w_raw_seed1.parquet": "d064b427db7fd8b2664ea9c3f650ab4e7312072e20a2162749b6c4244b65c9d4",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community18_generation_patchtst_hp_1_aifs_13w_raw_seed1.parquet": "75b54afde028a697442396ad2d43d8b944743a72d683d0dcb7b329c979d6a7e6",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community18_generation_patchtst_hp_2_aifs_13w_raw_seed1.parquet": "08efc608c258b100f345a8fce1d7a905d8a6d5b06a61b61340c19d86b247ce13",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community18_generation_patchtst_hp_3_aifs_26w_raw_seed1.parquet": "b0ca1b766a3d48c56b1d801da41ff9b5847c6f9a612e9af56b3cb6c5212e35e2",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community18_generation_patchtst_hp_8_aifs_26w_raw_seed1.parquet": "1baea03b37fe306ddbdf146f3d9c4610b41c4013adf36cfb6cdbf0d831fed370",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community18_generation_patchtst_hp_15_aifs_13w_raw_seed1.parquet": "73bc32bbeaee47865c4f017af7392148d1a7511d5b3ff65586de87be03163c3b",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block4/community18_generation_patchtst_hp_18_aifs_26w_raw_seed1.parquet": "f01c04bddb2c5456bb15c85f523321c4873af86bb23b8ac082485a4b49baf703",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community18_generation_patchtst_hp_default_aifs_26w_raw_seed1.parquet": "06cc3a2026c3af8382d4d3e1c30b4bb9884dbe64133578118cb8ce72a8cb64f4",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community18_generation_patchtst_hp_1_aifs_13w_raw_seed1.parquet": "4e533d56211bf2c4d54aaa3607f1cc667b49f340cae6cd1cef368d7ff9c3fda2",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community18_generation_patchtst_hp_2_aifs_13w_raw_seed1.parquet": "9ddbb1af5120ac54d7583fb3db7de8c53fb40d73b7d2ce14be7332c8ef3b4219",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community18_generation_patchtst_hp_3_aifs_26w_raw_seed1.parquet": "35c52b5551ea0be8c11b708413458e089b88e926c478975e92a2af66e230e3b7",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community18_generation_patchtst_hp_8_aifs_26w_raw_seed1.parquet": "893f08fb99f8e1d45ac2c1f25205b1f7db1b5836aaa6e7f700b9149cf32cfa7b",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community18_generation_patchtst_hp_15_aifs_13w_raw_seed1.parquet": "a7fd288d09992a7792c71343fb24554c65fca857a07783e4ab2ea52ccec91bf5",
+    "outputs/tuning/main/check_cells/patchtst_generation_hp/block5/community18_generation_patchtst_hp_18_aifs_26w_raw_seed1.parquet": "379d5de99c9da3964dd40ec0324abfbe116f5a81c83dd156a82d30db2ccbee9f"
+  },
+  "git_commit": "not published",
+  "git_dirty": false,
+  "written_at": "not published",
+  "arm_kind": "net",
+  "provenance": [
+    "Transfer record of the paper's tuning study, written by the original study code, cleaned for publication.",
+    "community_id n is the community the paper calls Cnn (docs/id_mapping.md). The read-out is omitted.",
+    "The commit of the writing code and the time the record was written are not published.",
+    "rule_sha256, ratio_matrix_csv_sha256 and the sha256 values of study_records and check_cells are those of",
+    "the original files, which are not published; the paths name where this repository writes such files."
+  ]
+}

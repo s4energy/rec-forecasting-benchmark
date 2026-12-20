@@ -1,0 +1,29 @@
+arm: lightgbm
+expected_device: cpu
+tree_param: n_estimators
+fixed: {subsample: 1.0, colsample_bytree: 1.0}
+sections:
+  prerun:
+    learning_rate: {type: float, low: 1.0e-3, high: 1.0, log: true}
+    num_leaves: {type: int, low: 2, high: 1024, log: true}
+    min_child_samples: {type: int, low: 1, high: 400, log: true}
+    reg_lambda: {type: float, low: 1.0e-8, high: 10.0, log: true}
+    n_estimators: {type: int, low: 50, high: 5000, log: false}
+  final:
+    learning_rate: {type: float, low: 0.01, high: 0.3, log: true}
+    num_leaves: {type: int, low: 4, high: 256, log: true}
+    min_child_samples: {type: int, low: 5, high: 200, log: true}
+    reg_lambda: {type: float, low: 0.01, high: 10.0, log: true}
+    n_estimators: {type: int, low: 50, high: null, log: false}
+sources:
+  learning_rate: "prerun (Prokhorenkova 2018 p.20, e^-7..1; starting distribution of a classification study); final (Pu
+    2025 p.9 Table 1 (preprint); TabZilla code), floor 0.01"
+  num_leaves: "prerun upper (Prokhorenkova 2018 p.20, e^7 about 1097), 1024 and lower 2; final cap 256"
+  min_child_samples: "prerun (Prokhorenkova 2018 p.20, e^6 about 403); final (Pu 2025 p.9 not adopted, larger n)"
+  reg_lambda: "prerun (TabZilla code); final narrowing; library default 0.0 lies outside the log range, the default is
+    the default configuration, not a trial"
+  n_estimators: "integer, linear scale (Probst 2019 JMLR p.9 Table 1, p.10); lower bound 50; cap measured in the
+    range-finding study, 1 % threshold"
+  subsample: "bagging_fraction fixed 1.0 for cost and a deterministic seed-1 objective; checked by a pilot measurement"
+  colsample_bytree: "feature_fraction fixed 1.0, as subsample"
+  not_tuned: "max_depth, reg_alpha (lambda_l1), min_child_weight (min_sum_hessian_in_leaf)"

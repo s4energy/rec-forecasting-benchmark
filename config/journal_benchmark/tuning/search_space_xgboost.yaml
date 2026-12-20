@@ -1,0 +1,31 @@
+arm: xgboost
+expected_device: cpu
+tree_param: n_estimators
+fixed: {subsample: 1.0, colsample_bytree: 1.0}
+sections:
+  prerun:
+    learning_rate: {type: float, low: 1.0e-3, high: 1.0, log: true}
+    max_depth: {type: int, low: 1, high: 14, log: false}
+    min_child_weight: {type: float, low: 0.125, high: 128.0, log: true}
+    reg_lambda: {type: float, low: 1.0e-3, high: 100.0, log: true}
+    n_estimators: {type: int, low: 50, high: 5000, log: false}
+  final:
+    learning_rate: {type: float, low: 0.01, high: 0.3, log: true}
+    max_depth: {type: int, low: 1, high: 10, log: false}
+    min_child_weight: {type: float, low: 0.125, high: 100.0, log: true}
+    reg_lambda: {type: float, low: 0.01, high: 100.0, log: true}
+    n_estimators: {type: int, low: 50, high: 5000, log: false}
+sources:
+  learning_rate: "prerun (Probst 2019 JMLR p.9 Table 1, 2^-10..2^0); final upper (TabZilla code, unversioned), floor
+    0.01 (compute)"
+  max_depth: "prerun upper (Probst 2019 JMLR p.15, q0.95 = 14), lower bound 1; final (Gorishniy 2021 p.20)"
+  min_child_weight: "prerun (Probst 2019 JMLR p.9, 2^0..2^7); final form (Grinsztajn 2022 p.20), 100 at 4368 training
+    rows per 26 w window"
+  reg_lambda: "form (Gorishniy 2021 p.20; Probst 2019 JMLR p.9), bounds and narrowing"
+  n_estimators: "integer, linear scale (Probst 2019 JMLR p.9 Table 1, nrounds 1-5000; p.10 'uniform on the untransformed
+    scale'); lower bound 50; cap measured in the range-finding study, 1 % threshold"
+  subsample: "fixed 1.0 for cost and a deterministic seed-1 objective, not for importance; checked by a pilot
+    measurement"
+  colsample_bytree: "fixed 1.0, as subsample"
+  not_tuned: "reg_alpha, gamma, colsample_bylevel (Probst 2019 JMLR p.15 Tun.O 0.001-0.002; Grinsztajn 2022 p.32; Bischl
+    2023 p.23 tune few)"

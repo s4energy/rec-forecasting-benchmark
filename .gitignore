@@ -1,0 +1,24 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+.venv*/
+
+# data, outputs and logs stay local: only their README.md and the .gitkeep placeholders are tracked
+data/**
+!data/**/
+!data/README.md
+!data/**/.gitkeep
+outputs/**
+!outputs/**/
+!outputs/README.md
+!outputs/**/.gitkeep
+logs/**
+!logs/**/
+!logs/**/.gitkeep
+mlruns/
+mlartifacts/
+catboost_info/

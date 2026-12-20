@@ -1,0 +1,38 @@
+arm: patchtst
+expected_device: cuda
+tree_param: null
+fixed:
+  patch_length: 16
+  patch_stride: 8
+  num_layers: 2
+  num_heads: 4
+  batch_size: 64
+  max_epochs: 40
+  early_stopping_patience: 8
+  validation_fraction: 0.1
+sections:
+  prerun:
+    context_length: {type: categorical, choices: [48, 72, 168, 336, 504, 672, 1008]}
+    learning_rate: {type: float, low: 1.0e-5, high: 1.0e-2, log: true}
+    dropout: {type: float, low: 0.05, high: 0.4, log: false}
+    model_dimension: {type: categorical, choices: [8, 16, 32, 64, 128, 256, 512]}
+  final:
+    context_length: {type: categorical, choices: [48, 72, 168, 336, 504, 672, 1008]}
+    learning_rate: {type: float, low: 1.0e-5, high: 1.0e-2, log: true}
+    dropout: {type: float, low: 0.05, high: 0.4, log: false}
+    model_dimension: {type: categorical, choices: [8, 16, 32, 64, 128, 256, 512]}
+sources:
+  context_length: "{48, ..., 1008} h, 5 to 125 patches at length 16, stride 8 (a convention, range set by the
+    range-finding edge check); longer look-back helps with patching (Nie 2023 p.2 Table 1, p.8); Transformers do not
+    gain from longer input (Zeng 2023 p.5); context length most important per dataset (Madhusudhanan 2024 p.11): the
+    sources disagree, so the parameter is searched"
+  learning_rate: "log [1e-5, 1e-2] (a convention, range set by the range-finding edge check); Nie 2023 states no
+    learning rate in the paper text, so there is no paper anchor; Gorishniy 2021 Table 13 p.18-19 FT-Transformer
+    LogUniform[1e-5, 1e-3] (tabular, lower band); Madhusudhanan 2024 p.11 lr important (MLP); the edge check decides"
+  dropout: "[0.05, 0.4] uniform (a convention); Nie 2023 p.14 dropout 0.2 in all encoders and a reduced model for
+    small data against over-fitting; head dropout uses the same value here"
+  model_dimension: "{8, ..., 512} (a convention, range set by the range-finding edge check); Nie 2023 p.14 default D
+    128, small data D 16, p.19 other datasets robust to D; all divisible by the 4 heads"
+  not_tuned: "patch_length 16 / stride 8 (Nie 2023 p.15, MSE does not vary significantly, 8 and 16 general good
+    numbers), num_layers 2, num_heads 4 (Nie 2023 p.14, p.19, robust to depth), batch_size 64, max_epochs 40, patience
+    8, weight decay (not implemented)"

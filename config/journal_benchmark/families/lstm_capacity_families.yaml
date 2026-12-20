@@ -1,0 +1,81 @@
+version: 1
+sources:
+  main: outputs/predictions/<grid_hash>
+community_sets:
+  all_scored:
+    consumption: [1, 2, 3]
+    generation: [1, 2, 3]
+defaults:
+  source: main
+  window: 26w
+  normalisation: raw
+  levels: ["24-72h", "1", "2", "3"]
+  metrics: [mae]
+  common_start: "2025-06-04"
+  interval_methods: [two_way]
+  n_resamples: 2000
+  seed: 20260919
+families:
+  lstm_capacity_aifs:
+    description: What searching hidden size, depth and dropout with the same tuning procedure adds to the LSTM row, tier
+      aifs.
+    targets: [consumption, generation]
+    require_same_device: true
+    selectors:
+      lstm@aifs: {arm: lstm, tier: aifs, seeds: [1]}
+      lstm_hp_transfer@aifs: {arm: lstm_hp_transfer, tier: aifs, seeds: [1]}
+      lstm_cap_transfer@aifs: {arm: lstm_cap_transfer, tier: aifs, seeds: [1]}
+    contrasts:
+      - {name: cap_vs_default_aifs, a: lstm_cap_transfer@aifs, b: lstm@aifs, role: descriptive}
+      - {name: cap_vs_hp_aifs, a: lstm_cap_transfer@aifs, b: lstm_hp_transfer@aifs, role: descriptive}
+      - {name: hp_vs_default_aifs, a: lstm_hp_transfer@aifs, b: lstm@aifs, role: descriptive}
+  lstm_capacity_analysis:
+    description: The same three contrasts in tier analysis (weather analysis instead of the AIFS forecast).
+    targets: [consumption, generation]
+    require_same_device: true
+    selectors:
+      lstm@analysis: {arm: lstm, tier: analysis, seeds: [1]}
+      lstm_hp_transfer@analysis: {arm: lstm_hp_transfer, tier: analysis, seeds: [1]}
+      lstm_cap_transfer@analysis: {arm: lstm_cap_transfer, tier: analysis, seeds: [1]}
+    contrasts:
+      - {name: cap_vs_default_analysis, a: lstm_cap_transfer@analysis, b: lstm@analysis, role: descriptive}
+      - {name: cap_vs_hp_analysis, a: lstm_cap_transfer@analysis, b: lstm_hp_transfer@analysis, role: descriptive}
+      - {name: hp_vs_default_analysis, a: lstm_hp_transfer@analysis, b: lstm@analysis, role: descriptive}
+  lstm_capacity_aifs_seeds123:
+    description: lstm_capacity_aifs over model seeds 1-3 on all three sides.
+    targets: [consumption, generation]
+    require_same_device: true
+    selectors:
+      lstm@aifs: {arm: lstm, tier: aifs, seeds: [1, 2, 3]}
+      lstm_hp_transfer@aifs: {arm: lstm_hp_transfer, tier: aifs, seeds: [1, 2, 3]}
+      lstm_cap_transfer@aifs: {arm: lstm_cap_transfer, tier: aifs, seeds: [1, 2, 3]}
+    contrasts:
+      - {name: cap_vs_default_aifs, a: lstm_cap_transfer@aifs, b: lstm@aifs, role: descriptive}
+      - {name: cap_vs_hp_aifs, a: lstm_cap_transfer@aifs, b: lstm_hp_transfer@aifs, role: descriptive}
+      - {name: hp_vs_default_aifs, a: lstm_hp_transfer@aifs, b: lstm@aifs, role: descriptive}
+  lstm_capacity_analysis_seeds123:
+    description: lstm_capacity_analysis over model seeds 1-3 on all three sides.
+    targets: [consumption, generation]
+    require_same_device: true
+    selectors:
+      lstm@analysis: {arm: lstm, tier: analysis, seeds: [1, 2, 3]}
+      lstm_hp_transfer@analysis: {arm: lstm_hp_transfer, tier: analysis, seeds: [1, 2, 3]}
+      lstm_cap_transfer@analysis: {arm: lstm_cap_transfer, tier: analysis, seeds: [1, 2, 3]}
+    contrasts:
+      - {name: cap_vs_default_analysis, a: lstm_cap_transfer@analysis, b: lstm@analysis, role: descriptive}
+      - {name: cap_vs_hp_analysis, a: lstm_cap_transfer@analysis, b: lstm_hp_transfer@analysis, role: descriptive}
+      - {name: hp_vs_default_analysis, a: lstm_hp_transfer@analysis, b: lstm@analysis, role: descriptive}
+  lstm_capacity_window_split_seeds123:
+    description: Window step 8w/26w and the capacity and hp steps at the matched 8w window, model seeds 1-3, tier aifs.
+    targets: [consumption, generation]
+    require_same_device: true
+    selectors:
+      lstm_26w@aifs: {arm: lstm, tier: aifs, seeds: [1, 2, 3]}
+      lstm_8w@aifs: {arm: lstm, tier: aifs, window: 8w, seeds: [1, 2, 3]}
+      lstm_hp_transfer@aifs: {arm: lstm_hp_transfer, tier: aifs, seeds: [1, 2, 3]}
+      lstm_cap_transfer@aifs: {arm: lstm_cap_transfer, tier: aifs, seeds: [1, 2, 3]}
+    contrasts:
+      - {name: window_step_lstm_aifs, a: lstm_8w@aifs, b: lstm_26w@aifs, role: descriptive}
+      - {name: cap_step_at_8w_lstm_aifs, a: lstm_cap_transfer@aifs, b: lstm_8w@aifs, role: descriptive}
+      - {name: hp_step_at_8w_lstm_aifs, a: lstm_hp_transfer@aifs, b: lstm_8w@aifs, role: descriptive}
+      - {name: cap_vs_hp_lstm_aifs, a: lstm_cap_transfer@aifs, b: lstm_hp_transfer@aifs, role: descriptive}

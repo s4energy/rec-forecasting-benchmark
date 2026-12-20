@@ -1,0 +1,288 @@
+version: 1
+sources:
+  main: outputs/predictions/<grid_hash>
+community_sets:
+  early7:
+    consumption: [1]
+    generation: [1]
+  late16: [2, 3]
+  all_scored:
+    consumption: [1, 2, 3]
+    generation: [1, 2, 3]
+community_runs:
+  tuning_ladder: [late16, early7, all_scored]
+  tuning_ladder_local: [early7]
+  tuning_loco_in_window: [early7]
+  tuned_vs_zero_shot: [all_scored]
+  stage_ladder: [all_scored, late16, early7]  # every stage_ladder_<arm>_<target> family
+  tuning_ladder_nets: [all_scored, late16, early7]
+defaults:
+  source: main
+  window: 26w
+  normalisation: raw
+  levels: ["24-72h", "1", "2", "3"]
+  metrics: [mae]
+  common_start: "2025-06-04"
+  interval_methods: [two_way, block_percentile, t, bca, two_way_mbb4, two_way_mbb8]
+  n_resamples: 2000
+  seed: 20260919
+families:
+  tuning_ladder:
+    description: Tuning ladder of the transferred configuration; primary = hyperparameter-and-window step at aifs.
+    targets: [consumption, generation]
+    require_same_device: true
+    selectors:
+      xgboost@aifs: {arm: xgboost, tier: aifs, seeds: [1]}
+      xgboost@analysis: {arm: xgboost, tier: analysis, seeds: [1]}
+      xgboost_fs_transfer@aifs: {arm: xgboost_fs_transfer, tier: aifs, seeds: [1]}
+      xgboost_fs_transfer@analysis: {arm: xgboost_fs_transfer, tier: analysis, seeds: [1]}
+      xgboost_hp_transfer@aifs: {arm: xgboost_hp_transfer, tier: aifs, seeds: [1]}
+      xgboost_hp_transfer@analysis: {arm: xgboost_hp_transfer, tier: analysis, seeds: [1]}
+      catboost@aifs: {arm: catboost, tier: aifs, seeds: [1, 2, 3]}
+      catboost@analysis: {arm: catboost, tier: analysis, seeds: [1, 2, 3]}
+      catboost_fs_transfer@aifs: {arm: catboost_fs_transfer, tier: aifs, seeds: [1, 2, 3]}
+      catboost_fs_transfer@analysis: {arm: catboost_fs_transfer, tier: analysis, seeds: [1, 2, 3]}
+      catboost_hp_transfer@aifs: {arm: catboost_hp_transfer, tier: aifs, seeds: [1, 2, 3]}
+      catboost_hp_transfer@analysis: {arm: catboost_hp_transfer, tier: analysis, seeds: [1, 2, 3]}
+    contrasts:
+      - {name: hp_step_xgboost_aifs, a: xgboost_hp_transfer@aifs, b: xgboost_fs_transfer@aifs, role: primary}
+      - {name: hp_step_xgboost_analysis, a: xgboost_hp_transfer@analysis, b: xgboost_fs_transfer@analysis,
+         role: descriptive}
+      - {name: fs_step_xgboost_aifs, a: xgboost_fs_transfer@aifs, b: xgboost@aifs, role: descriptive}
+      - {name: fs_step_xgboost_analysis, a: xgboost_fs_transfer@analysis, b: xgboost@analysis, role: descriptive}
+      - {name: total_xgboost_aifs, a: xgboost_hp_transfer@aifs, b: xgboost@aifs, role: descriptive}
+      - {name: total_xgboost_analysis, a: xgboost_hp_transfer@analysis, b: xgboost@analysis, role: descriptive}
+      - {name: hp_step_catboost_aifs, a: catboost_hp_transfer@aifs, b: catboost_fs_transfer@aifs, role: primary}
+      - {name: hp_step_catboost_analysis, a: catboost_hp_transfer@analysis, b: catboost_fs_transfer@analysis,
+         role: descriptive}
+      - {name: fs_step_catboost_aifs, a: catboost_fs_transfer@aifs, b: catboost@aifs, role: descriptive}
+      - {name: fs_step_catboost_analysis, a: catboost_fs_transfer@analysis, b: catboost@analysis, role: descriptive}
+      - {name: total_catboost_aifs, a: catboost_hp_transfer@aifs, b: catboost@aifs, role: descriptive}
+      - {name: total_catboost_analysis, a: catboost_hp_transfer@analysis, b: catboost@analysis, role: descriptive}
+    outcomes:
+      - {contrast: hp_step_xgboost_aifs, target: consumption, level: "24-72h", metric: mae, tier: aifs}
+      - {contrast: hp_step_xgboost_aifs, target: generation, level: "24-72h", metric: mae, tier: aifs}
+      - {contrast: hp_step_catboost_aifs, target: consumption, level: "24-72h", metric: mae, tier: aifs}
+      - {contrast: hp_step_catboost_aifs, target: generation, level: "24-72h", metric: mae, tier: aifs}
+    band: {kind: sup_t, fallback: bonferroni}
+  tuning_ladder_local:
+    description: Tuning ladder of each community's own configuration; primary = hyperparameter-and-window step at aifs.
+    targets: [consumption, generation]
+    require_same_device: true
+    selectors:
+      xgboost@aifs: {arm: xgboost, tier: aifs, seeds: [1]}
+      xgboost@analysis: {arm: xgboost, tier: analysis, seeds: [1]}
+      xgboost_fs_local@aifs: {arm: xgboost_fs_local, tier: aifs, seeds: [1]}
+      xgboost_fs_local@analysis: {arm: xgboost_fs_local, tier: analysis, seeds: [1]}
+      xgboost_hp_local@aifs: {arm: xgboost_hp_local, tier: aifs, seeds: [1]}
+      xgboost_hp_local@analysis: {arm: xgboost_hp_local, tier: analysis, seeds: [1]}
+      catboost@aifs: {arm: catboost, tier: aifs, seeds: [1, 2, 3]}
+      catboost@analysis: {arm: catboost, tier: analysis, seeds: [1, 2, 3]}
+      catboost_fs_local@aifs: {arm: catboost_fs_local, tier: aifs, seeds: [1, 2, 3]}
+      catboost_fs_local@analysis: {arm: catboost_fs_local, tier: analysis, seeds: [1, 2, 3]}
+      catboost_hp_local@aifs: {arm: catboost_hp_local, tier: aifs, seeds: [1, 2, 3]}
+      catboost_hp_local@analysis: {arm: catboost_hp_local, tier: analysis, seeds: [1, 2, 3]}
+    contrasts:
+      - {name: hp_step_xgboost_aifs, a: xgboost_hp_local@aifs, b: xgboost_fs_local@aifs, role: primary}
+      - {name: hp_step_xgboost_analysis, a: xgboost_hp_local@analysis, b: xgboost_fs_local@analysis,
+         role: descriptive}
+      - {name: fs_step_xgboost_aifs, a: xgboost_fs_local@aifs, b: xgboost@aifs, role: descriptive}
+      - {name: fs_step_xgboost_analysis, a: xgboost_fs_local@analysis, b: xgboost@analysis, role: descriptive}
+      - {name: total_xgboost_aifs, a: xgboost_hp_local@aifs, b: xgboost@aifs, role: descriptive}
+      - {name: total_xgboost_analysis, a: xgboost_hp_local@analysis, b: xgboost@analysis, role: descriptive}
+      - {name: hp_step_catboost_aifs, a: catboost_hp_local@aifs, b: catboost_fs_local@aifs, role: primary}
+      - {name: hp_step_catboost_analysis, a: catboost_hp_local@analysis, b: catboost_fs_local@analysis,
+         role: descriptive}
+      - {name: fs_step_catboost_aifs, a: catboost_fs_local@aifs, b: catboost@aifs, role: descriptive}
+      - {name: fs_step_catboost_analysis, a: catboost_fs_local@analysis, b: catboost@analysis, role: descriptive}
+      - {name: total_catboost_aifs, a: catboost_hp_local@aifs, b: catboost@aifs, role: descriptive}
+      - {name: total_catboost_analysis, a: catboost_hp_local@analysis, b: catboost@analysis, role: descriptive}
+    outcomes:
+      - {contrast: hp_step_xgboost_aifs, target: consumption, level: "24-72h", metric: mae, tier: aifs}
+      - {contrast: hp_step_xgboost_aifs, target: generation, level: "24-72h", metric: mae, tier: aifs}
+      - {contrast: hp_step_catboost_aifs, target: consumption, level: "24-72h", metric: mae, tier: aifs}
+      - {contrast: hp_step_catboost_aifs, target: generation, level: "24-72h", metric: mae, tier: aifs}
+    band: {kind: sup_t, fallback: bonferroni}
+  tuning_loco_in_window:
+    description: Leave-one-out transferred configuration against the own configuration on the tuning communities
+      (early7).
+    targets: [consumption, generation]
+    require_same_device: true
+    selectors:
+      xgboost_hp_transfer@aifs: {arm: xgboost_hp_transfer, tier: aifs, seeds: [1]}
+      xgboost_hp_transfer@analysis: {arm: xgboost_hp_transfer, tier: analysis, seeds: [1]}
+      xgboost_hp_local@aifs: {arm: xgboost_hp_local, tier: aifs, seeds: [1]}
+      xgboost_hp_local@analysis: {arm: xgboost_hp_local, tier: analysis, seeds: [1]}
+      catboost_hp_transfer@aifs: {arm: catboost_hp_transfer, tier: aifs, seeds: [1, 2, 3]}
+      catboost_hp_transfer@analysis: {arm: catboost_hp_transfer, tier: analysis, seeds: [1, 2, 3]}
+      catboost_hp_local@aifs: {arm: catboost_hp_local, tier: aifs, seeds: [1, 2, 3]}
+      catboost_hp_local@analysis: {arm: catboost_hp_local, tier: analysis, seeds: [1, 2, 3]}
+    contrasts:
+      - {name: loco_vs_local_xgboost_aifs, a: xgboost_hp_transfer@aifs, b: xgboost_hp_local@aifs, role: descriptive}
+      - {name: loco_vs_local_xgboost_analysis, a: xgboost_hp_transfer@analysis, b: xgboost_hp_local@analysis,
+         role: descriptive}
+      - {name: loco_vs_local_catboost_aifs, a: catboost_hp_transfer@aifs, b: catboost_hp_local@aifs,
+         role: descriptive}
+      - {name: loco_vs_local_catboost_analysis, a: catboost_hp_transfer@analysis, b: catboost_hp_local@analysis,
+         role: descriptive}
+  tuned_vs_zero_shot:
+    description: Every tuned tree arm that was run (xgboost, catboost; lightgbm was not tuned, compute cost) against
+      zero-shot chronos2 and tirex2; a secondary view beside the stage_ladder families.
+    targets: [consumption, generation]
+    require_same_device: false
+    selectors:
+      xgboost@aifs: {arm: xgboost, tier: aifs, seeds: [1]}
+      xgboost@analysis: {arm: xgboost, tier: analysis, seeds: [1]}
+      xgboost_hp_transfer@aifs: {arm: xgboost_hp_transfer, tier: aifs, seeds: [1]}
+      xgboost_hp_transfer@analysis: {arm: xgboost_hp_transfer, tier: analysis, seeds: [1]}
+      catboost_hp_transfer@aifs: {arm: catboost_hp_transfer, tier: aifs, seeds: [1, 2, 3]}
+      catboost_hp_transfer@analysis: {arm: catboost_hp_transfer, tier: analysis, seeds: [1, 2, 3]}
+      chronos2@aifs: {arm: chronos2, tier: aifs, seed_invariant: true}
+      chronos2@analysis: {arm: chronos2, tier: analysis, seed_invariant: true}
+      tirex2@aifs: {arm: tirex2, tier: aifs, seed_invariant: true}
+      tirex2@analysis: {arm: tirex2, tier: analysis, seed_invariant: true}
+    contrasts:
+      - {name: xgboost_tuned_vs_chronos2_aifs, a: xgboost_hp_transfer@aifs, b: chronos2@aifs, role: descriptive}
+      - {name: xgboost_tuned_vs_chronos2_analysis, a: xgboost_hp_transfer@analysis, b: chronos2@analysis, role: descriptive}
+      - {name: catboost_tuned_vs_chronos2_aifs, a: catboost_hp_transfer@aifs, b: chronos2@aifs, role: descriptive}
+      - {name: catboost_tuned_vs_chronos2_analysis, a: catboost_hp_transfer@analysis, b: chronos2@analysis, role: descriptive}
+      - {name: chronos2_vs_default_aifs, a: chronos2@aifs, b: xgboost@aifs, role: descriptive}
+      - {name: chronos2_vs_default_analysis, a: chronos2@analysis, b: xgboost@analysis, role: descriptive}
+      - {name: tirex2_vs_chronos2_aifs, a: tirex2@aifs, b: chronos2@aifs, role: descriptive}
+      - {name: tirex2_vs_default_aifs, a: tirex2@aifs, b: xgboost@aifs, role: descriptive}
+      - {name: tirex2_vs_chronos2_analysis, a: tirex2@analysis, b: chronos2@analysis, role: descriptive}
+      - {name: tirex2_vs_default_analysis, a: tirex2@analysis, b: xgboost@analysis, role: descriptive}
+    outcomes:
+      - {contrast: xgboost_tuned_vs_chronos2_aifs, target: consumption, level: "24-72h", metric: mae, tier: aifs}
+      - {contrast: catboost_tuned_vs_chronos2_aifs, target: consumption, level: "24-72h", metric: mae, tier: aifs}
+      - {contrast: xgboost_tuned_vs_chronos2_aifs, target: generation, level: "24-72h", metric: mae, tier: aifs}
+      - {contrast: catboost_tuned_vs_chronos2_aifs, target: generation, level: "24-72h", metric: mae, tier: aifs}
+    band: {kind: sup_t, fallback: bonferroni}
+  stage_ladder_xgboost_consumption:
+    description: Three-stage ladder of the default xgboost, zero-shot chronos2 and the tuned xgboost
+      (xgboost_hp_transfer), consumption; 3 primary readings (aifs, 24-71 h, MAE), own band; tirex2 descriptive rows
+      beside the chronos2 readings.
+    targets: [consumption]
+    require_same_device: false
+    selectors:
+      xgboost@aifs: {arm: xgboost, tier: aifs, seeds: [1]}
+      xgboost_hp_transfer@aifs: {arm: xgboost_hp_transfer, tier: aifs, seeds: [1]}
+      chronos2@aifs: {arm: chronos2, tier: aifs, seed_invariant: true}
+      tirex2@aifs: {arm: tirex2, tier: aifs, seed_invariant: true}
+      tirex2@analysis: {arm: tirex2, tier: analysis, seed_invariant: true}
+      xgboost@analysis: {arm: xgboost, tier: analysis, seeds: [1]}
+      xgboost_hp_transfer@analysis: {arm: xgboost_hp_transfer, tier: analysis, seeds: [1]}
+      chronos2@analysis: {arm: chronos2, tier: analysis, seed_invariant: true}
+    contrasts:
+      - {name: tuned_vs_zero_shot_aifs, a: xgboost_hp_transfer@aifs, b: chronos2@aifs, role: primary}
+      - {name: zero_shot_vs_default_aifs, a: chronos2@aifs, b: xgboost@aifs, role: primary}
+      - {name: tuned_vs_default_aifs, a: xgboost_hp_transfer@aifs, b: xgboost@aifs, role: primary}
+      - {name: tuned_vs_zero_shot_analysis, a: xgboost_hp_transfer@analysis, b: chronos2@analysis, role: descriptive}
+      - {name: zero_shot_vs_default_analysis, a: chronos2@analysis, b: xgboost@analysis, role: descriptive}
+      - {name: tuned_vs_default_analysis, a: xgboost_hp_transfer@analysis, b: xgboost@analysis, role: descriptive}
+      - {name: tirex2_vs_default_aifs, a: tirex2@aifs, b: xgboost@aifs, role: descriptive}
+      - {name: tuned_vs_tirex2_aifs, a: xgboost_hp_transfer@aifs, b: tirex2@aifs, role: descriptive}
+      - {name: tirex2_vs_default_analysis, a: tirex2@analysis, b: xgboost@analysis, role: descriptive}
+      - {name: tuned_vs_tirex2_analysis, a: xgboost_hp_transfer@analysis, b: tirex2@analysis, role: descriptive}
+    outcomes:
+      - {contrast: tuned_vs_zero_shot_aifs, target: consumption, level: "24-72h", metric: mae, tier: aifs}
+      - {contrast: zero_shot_vs_default_aifs, target: consumption, level: "24-72h", metric: mae, tier: aifs}
+      - {contrast: tuned_vs_default_aifs, target: consumption, level: "24-72h", metric: mae, tier: aifs}
+    band: {kind: sup_t, fallback: bonferroni}
+  stage_ladder_catboost_consumption:
+    description: Three-stage ladder of the default xgboost, zero-shot chronos2 and the tuned catboost
+      (catboost_hp_transfer), consumption; descriptive only, no primary readings, no labels, no band.
+    targets: [consumption]
+    require_same_device: false
+    selectors:
+      xgboost@aifs: {arm: xgboost, tier: aifs, seeds: [1]}
+      catboost@aifs: {arm: catboost, tier: aifs, seeds: [1, 2, 3]}
+      catboost_hp_transfer@aifs: {arm: catboost_hp_transfer, tier: aifs, seeds: [1, 2, 3]}
+      chronos2@aifs: {arm: chronos2, tier: aifs, seed_invariant: true}
+      xgboost@analysis: {arm: xgboost, tier: analysis, seeds: [1]}
+      catboost@analysis: {arm: catboost, tier: analysis, seeds: [1, 2, 3]}
+      catboost_hp_transfer@analysis: {arm: catboost_hp_transfer, tier: analysis, seeds: [1, 2, 3]}
+      chronos2@analysis: {arm: chronos2, tier: analysis, seed_invariant: true}
+    contrasts:
+      - {name: tuned_vs_zero_shot_aifs, a: catboost_hp_transfer@aifs, b: chronos2@aifs, role: descriptive}
+      - {name: zero_shot_vs_default_aifs, a: chronos2@aifs, b: xgboost@aifs, role: descriptive}
+      - {name: tuned_vs_default_aifs, a: catboost_hp_transfer@aifs, b: catboost@aifs, role: descriptive}
+      - {name: tuned_vs_zero_shot_analysis, a: catboost_hp_transfer@analysis, b: chronos2@analysis, role: descriptive}
+      - {name: zero_shot_vs_default_analysis, a: chronos2@analysis, b: xgboost@analysis, role: descriptive}
+      - {name: tuned_vs_default_analysis, a: catboost_hp_transfer@analysis, b: catboost@analysis, role: descriptive}
+  stage_ladder_xgboost_generation:
+    description: Three-stage ladder of the default xgboost, zero-shot chronos2 and the tuned xgboost
+      (xgboost_hp_transfer), generation; 3 primary readings (aifs, 24-71 h, MAE), own band; tirex2 descriptive rows
+      beside the chronos2 readings.
+    targets: [generation]
+    require_same_device: false
+    selectors:
+      xgboost@aifs: {arm: xgboost, tier: aifs, seeds: [1]}
+      xgboost_hp_transfer@aifs: {arm: xgboost_hp_transfer, tier: aifs, seeds: [1]}
+      chronos2@aifs: {arm: chronos2, tier: aifs, seed_invariant: true}
+      tirex2@aifs: {arm: tirex2, tier: aifs, seed_invariant: true}
+      tirex2@analysis: {arm: tirex2, tier: analysis, seed_invariant: true}
+      xgboost@analysis: {arm: xgboost, tier: analysis, seeds: [1]}
+      xgboost_hp_transfer@analysis: {arm: xgboost_hp_transfer, tier: analysis, seeds: [1]}
+      chronos2@analysis: {arm: chronos2, tier: analysis, seed_invariant: true}
+    contrasts:
+      - {name: tuned_vs_zero_shot_aifs, a: xgboost_hp_transfer@aifs, b: chronos2@aifs, role: primary}
+      - {name: zero_shot_vs_default_aifs, a: chronos2@aifs, b: xgboost@aifs, role: primary}
+      - {name: tuned_vs_default_aifs, a: xgboost_hp_transfer@aifs, b: xgboost@aifs, role: primary}
+      - {name: tuned_vs_zero_shot_analysis, a: xgboost_hp_transfer@analysis, b: chronos2@analysis, role: descriptive}
+      - {name: zero_shot_vs_default_analysis, a: chronos2@analysis, b: xgboost@analysis, role: descriptive}
+      - {name: tuned_vs_default_analysis, a: xgboost_hp_transfer@analysis, b: xgboost@analysis, role: descriptive}
+      - {name: tirex2_vs_default_aifs, a: tirex2@aifs, b: xgboost@aifs, role: descriptive}
+      - {name: tuned_vs_tirex2_aifs, a: xgboost_hp_transfer@aifs, b: tirex2@aifs, role: descriptive}
+      - {name: tirex2_vs_default_analysis, a: tirex2@analysis, b: xgboost@analysis, role: descriptive}
+      - {name: tuned_vs_tirex2_analysis, a: xgboost_hp_transfer@analysis, b: tirex2@analysis, role: descriptive}
+    outcomes:
+      - {contrast: tuned_vs_zero_shot_aifs, target: generation, level: "24-72h", metric: mae, tier: aifs}
+      - {contrast: zero_shot_vs_default_aifs, target: generation, level: "24-72h", metric: mae, tier: aifs}
+      - {contrast: tuned_vs_default_aifs, target: generation, level: "24-72h", metric: mae, tier: aifs}
+    band: {kind: sup_t, fallback: bonferroni}
+  stage_ladder_catboost_generation:
+    description: Three-stage ladder of the default xgboost, zero-shot chronos2 and the tuned catboost
+      (catboost_hp_transfer), generation; descriptive only, no primary readings, no labels, no band.
+    targets: [generation]
+    require_same_device: false
+    selectors:
+      xgboost@aifs: {arm: xgboost, tier: aifs, seeds: [1]}
+      catboost@aifs: {arm: catboost, tier: aifs, seeds: [1, 2, 3]}
+      catboost_hp_transfer@aifs: {arm: catboost_hp_transfer, tier: aifs, seeds: [1, 2, 3]}
+      chronos2@aifs: {arm: chronos2, tier: aifs, seed_invariant: true}
+      xgboost@analysis: {arm: xgboost, tier: analysis, seeds: [1]}
+      catboost@analysis: {arm: catboost, tier: analysis, seeds: [1, 2, 3]}
+      catboost_hp_transfer@analysis: {arm: catboost_hp_transfer, tier: analysis, seeds: [1, 2, 3]}
+      chronos2@analysis: {arm: chronos2, tier: analysis, seed_invariant: true}
+    contrasts:
+      - {name: tuned_vs_zero_shot_aifs, a: catboost_hp_transfer@aifs, b: chronos2@aifs, role: descriptive}
+      - {name: zero_shot_vs_default_aifs, a: chronos2@aifs, b: xgboost@aifs, role: descriptive}
+      - {name: tuned_vs_default_aifs, a: catboost_hp_transfer@aifs, b: catboost@aifs, role: descriptive}
+      - {name: tuned_vs_zero_shot_analysis, a: catboost_hp_transfer@analysis, b: chronos2@analysis, role: descriptive}
+      - {name: zero_shot_vs_default_analysis, a: chronos2@analysis, b: xgboost@analysis, role: descriptive}
+      - {name: tuned_vs_default_analysis, a: catboost_hp_transfer@analysis, b: catboost@analysis, role: descriptive}
+  tuning_ladder_nets:
+    description: Tuned (transferred configuration) against default for lstm and patchtst, total step, 4 readings, own band.
+    targets: [consumption, generation]
+    require_same_device: true
+    selectors:
+      lstm@aifs: {arm: lstm, tier: aifs, seeds: [1]}
+      lstm_hp_transfer@aifs: {arm: lstm_hp_transfer, tier: aifs, seeds: [1]}
+      patchtst@aifs: {arm: patchtst, tier: aifs, seeds: [1]}
+      patchtst_hp_transfer@aifs: {arm: patchtst_hp_transfer, tier: aifs, seeds: [1]}
+      lstm@analysis: {arm: lstm, tier: analysis, seeds: [1]}
+      lstm_hp_transfer@analysis: {arm: lstm_hp_transfer, tier: analysis, seeds: [1]}
+      patchtst@analysis: {arm: patchtst, tier: analysis, seeds: [1]}
+      patchtst_hp_transfer@analysis: {arm: patchtst_hp_transfer, tier: analysis, seeds: [1]}
+    contrasts:
+      - {name: total_lstm_aifs, a: lstm_hp_transfer@aifs, b: lstm@aifs, role: primary}
+      - {name: total_lstm_analysis, a: lstm_hp_transfer@analysis, b: lstm@analysis, role: descriptive}
+      - {name: total_patchtst_aifs, a: patchtst_hp_transfer@aifs, b: patchtst@aifs, role: primary}
+      - {name: total_patchtst_analysis, a: patchtst_hp_transfer@analysis, b: patchtst@analysis, role: descriptive}
+    outcomes:
+      - {contrast: total_lstm_aifs, target: consumption, level: "24-72h", metric: mae, tier: aifs}
+      - {contrast: total_patchtst_aifs, target: consumption, level: "24-72h", metric: mae, tier: aifs}
+      - {contrast: total_lstm_aifs, target: generation, level: "24-72h", metric: mae, tier: aifs}
+      - {contrast: total_patchtst_aifs, target: generation, level: "24-72h", metric: mae, tier: aifs}
+    band: {kind: sup_t, fallback: bonferroni}

@@ -1,0 +1,17 @@
+custom_model_name: journal_timestral_28m_nocov_consumption
+
+model_type: Timestral
+target_feature: total_consumption
+model_params:
+  model_name: mistralai/Timestral-28M
+  context_length: 2048
+  use_covariates: false
+  fill_missing: native
+  symmetric_averaging: false
+  clip_nonnegative: false
+  device: cuda
+  quantile_level: 0.5
+  random_state: 42
+optimized_prediction_length: '72'
+x_features:
+- time

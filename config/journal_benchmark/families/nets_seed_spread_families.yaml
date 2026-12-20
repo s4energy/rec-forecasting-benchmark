@@ -1,0 +1,72 @@
+version: 1
+sources:
+  main: outputs/predictions/<grid_hash>
+community_sets:
+  all_scored:
+    consumption: [1, 2, 3]
+    generation: [1, 2, 3]
+defaults:
+  source: main
+  window: 26w
+  normalisation: raw
+  levels: ["24-72h", "1", "2", "3"]
+  metrics: [mae]
+  common_start: "2025-06-04"
+  interval_methods: [two_way]
+  n_resamples: 2000
+  seed: 20260919
+families:
+  tuning_ladder_nets_seed2:
+    description: tuning_ladder_nets contrasts on model seed 2, descriptive.
+    targets: [consumption, generation]
+    require_same_device: true
+    selectors:
+      lstm@aifs: {arm: lstm, tier: aifs, seeds: [2]}
+      lstm_hp_transfer@aifs: {arm: lstm_hp_transfer, tier: aifs, seeds: [2]}
+      patchtst@aifs: {arm: patchtst, tier: aifs, seeds: [2]}
+      patchtst_hp_transfer@aifs: {arm: patchtst_hp_transfer, tier: aifs, seeds: [2]}
+      lstm@analysis: {arm: lstm, tier: analysis, seeds: [2]}
+      lstm_hp_transfer@analysis: {arm: lstm_hp_transfer, tier: analysis, seeds: [2]}
+      patchtst@analysis: {arm: patchtst, tier: analysis, seeds: [2]}
+      patchtst_hp_transfer@analysis: {arm: patchtst_hp_transfer, tier: analysis, seeds: [2]}
+    contrasts:
+      - {name: total_lstm_aifs, a: lstm_hp_transfer@aifs, b: lstm@aifs, role: descriptive}
+      - {name: total_lstm_analysis, a: lstm_hp_transfer@analysis, b: lstm@analysis, role: descriptive}
+      - {name: total_patchtst_aifs, a: patchtst_hp_transfer@aifs, b: patchtst@aifs, role: descriptive}
+      - {name: total_patchtst_analysis, a: patchtst_hp_transfer@analysis, b: patchtst@analysis, role: descriptive}
+  tuning_ladder_nets_seed3:
+    description: tuning_ladder_nets contrasts on model seed 3, descriptive.
+    targets: [consumption, generation]
+    require_same_device: true
+    selectors:
+      lstm@aifs: {arm: lstm, tier: aifs, seeds: [3]}
+      lstm_hp_transfer@aifs: {arm: lstm_hp_transfer, tier: aifs, seeds: [3]}
+      patchtst@aifs: {arm: patchtst, tier: aifs, seeds: [3]}
+      patchtst_hp_transfer@aifs: {arm: patchtst_hp_transfer, tier: aifs, seeds: [3]}
+      lstm@analysis: {arm: lstm, tier: analysis, seeds: [3]}
+      lstm_hp_transfer@analysis: {arm: lstm_hp_transfer, tier: analysis, seeds: [3]}
+      patchtst@analysis: {arm: patchtst, tier: analysis, seeds: [3]}
+      patchtst_hp_transfer@analysis: {arm: patchtst_hp_transfer, tier: analysis, seeds: [3]}
+    contrasts:
+      - {name: total_lstm_aifs, a: lstm_hp_transfer@aifs, b: lstm@aifs, role: descriptive}
+      - {name: total_lstm_analysis, a: lstm_hp_transfer@analysis, b: lstm@analysis, role: descriptive}
+      - {name: total_patchtst_aifs, a: patchtst_hp_transfer@aifs, b: patchtst@aifs, role: descriptive}
+      - {name: total_patchtst_analysis, a: patchtst_hp_transfer@analysis, b: patchtst@analysis, role: descriptive}
+  tuning_ladder_nets_seeds123:
+    description: tuning_ladder_nets contrasts on the seed mean of model seeds 1-3 (each selector averages its seeds per community), descriptive.
+    targets: [consumption, generation]
+    require_same_device: true
+    selectors:
+      lstm@aifs: {arm: lstm, tier: aifs, seeds: [1, 2, 3]}
+      lstm_hp_transfer@aifs: {arm: lstm_hp_transfer, tier: aifs, seeds: [1, 2, 3]}
+      patchtst@aifs: {arm: patchtst, tier: aifs, seeds: [1, 2, 3]}
+      patchtst_hp_transfer@aifs: {arm: patchtst_hp_transfer, tier: aifs, seeds: [1, 2, 3]}
+      lstm@analysis: {arm: lstm, tier: analysis, seeds: [1, 2, 3]}
+      lstm_hp_transfer@analysis: {arm: lstm_hp_transfer, tier: analysis, seeds: [1, 2, 3]}
+      patchtst@analysis: {arm: patchtst, tier: analysis, seeds: [1, 2, 3]}
+      patchtst_hp_transfer@analysis: {arm: patchtst_hp_transfer, tier: analysis, seeds: [1, 2, 3]}
+    contrasts:
+      - {name: total_lstm_aifs, a: lstm_hp_transfer@aifs, b: lstm@aifs, role: descriptive}
+      - {name: total_lstm_analysis, a: lstm_hp_transfer@analysis, b: lstm@analysis, role: descriptive}
+      - {name: total_patchtst_aifs, a: patchtst_hp_transfer@aifs, b: patchtst@aifs, role: descriptive}
+      - {name: total_patchtst_analysis, a: patchtst_hp_transfer@analysis, b: patchtst@analysis, role: descriptive}

@@ -1,0 +1,16 @@
+custom_model_name: journal_ridge_generation
+
+model_type: LinearRegression
+target_feature: total_production
+model_params:
+  alpha: 1.0
+  fit_intercept: true
+  random_state: 42
+optimized_prediction_length: '72'
+x_features:
+- hour_sin
+- total_production_lag_24h
+- total_production_lag_48h
+- hour_cos
+- grad
+- total_production_lag_1h

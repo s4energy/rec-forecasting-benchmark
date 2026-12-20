@@ -1,0 +1,17 @@
+custom_model_name: journal_lightgbm_generation
+
+model_type: LightGBM
+target_feature: total_production
+model_params:
+  objective: l1
+  n_jobs: 1
+  verbose: -1
+  random_state: 42
+optimized_prediction_length: '72'
+x_features:
+- hour_sin
+- total_production_lag_24h
+- total_production_lag_48h
+- hour_cos
+- grad
+- total_production_lag_1h
